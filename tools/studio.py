@@ -1,0 +1,554 @@
+#!/usr/bin/env python3
+"""Production engine CLI for the agent-agnostic Animation Studio.
+
+Standard library only. Phases implemented so far: project configuration,
+project creation, scene/asset metadata foundation, asset scanning,
+content fingerprinting, and preflight checks.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import shutil
+import struct
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+STUDIO = json.loads((ROOT / "studio.json").read_text(encoding="utf-8"))
+ASPECT_RESOLUTIONS = STUDIO["defaults"]["resolutions"]
+TOOLING = STUDIO["tooling"]
+
+SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+ATTR_RE = re.compile(r'(?:data-composition-src|src)="([^"]+)"')
+ASSET_CATEGORIES = ("characters", "environments", "objects", "backgrounds", "maps")
+TOOLING_DIRS = ("vendor", "fonts", "textures")
+
+
+def now_iso() -> str:
+    from datetime import datetime, timezone
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def read_json(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def write_json(path: Path, data: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def fail(message: str) -> None:
+    print(f"ERROR: {message}", file=sys.stderr)
+    raise SystemExit(1)
+
+
+def project_dir(slug: str) -> Path:
+    if not SLUG_RE.match(slug):
+        fail(f"Invalid project slug '{slug}' (use lowercase letters, digits and hyphens)")
+    path = ROOT / STUDIO["projects_dir"] / slug
+    if not path.is_dir():
+        fail(f"Project not found: {path}")
+    return path
+
+
+def load_style(style_id: str) -> dict:
+    path = ROOT / STUDIO["styles_dir"] / f"{style_id}.json"
+    if not path.is_file():
+        available = ", ".join(sorted(p.stem for p in (ROOT / STUDIO["styles_dir"]).glob("*.json")))
+        fail(f"Unknown style '{style_id}'. Available: {available}")
+    return read_json(path)
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 16), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def image_info(path: Path) -> dict:
+    """Read dimensions and basic transparency from common image formats, stdlib only."""
+    info = {"width": None, "height": None, "has_transparency": None}
+    suffix = path.suffix.lower()
+    try:
+        with path.open("rb") as f:
+            head = f.read(65536)
+        if suffix == ".png" and head[:8] == b"\x89PNG\r\n\x1a\n" and len(head) >= 26:
+            width, height = struct.unpack(">II", head[16:24])
+            color_type = head[25]
+            info.update(width=width, height=height, has_transparency=color_type in (4, 6) or b"tRNS" in head)
+        elif suffix in (".jpg", ".jpeg") and head[:2] == b"\xff\xd8":
+            i = 2
+            while i + 9 < len(head):
+                if head[i] != 0xFF:
+                    i += 1
+                    continue
+                marker = head[i + 1]
+                if marker in (0xD8, 0xD9, 0x01) or 0xD0 <= marker <= 0xD7:
+                    i += 2
+                    continue
+                length = struct.unpack(">H", head[i + 2:i + 4])[0]
+                if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                    height, width = struct.unpack(">HH", head[i + 5:i + 9])
+                    info.update(width=width, height=height, has_transparency=False)
+                    break
+                i += 2 + length
+        elif suffix == ".svg":
+            text = head.decode("utf-8", errors="ignore")
+            view = re.search(r'viewBox=["\'][\d.\s-]+?([\d.]+)[\s,]+([\d.]+)["\']', text)
+            w = re.search(r'\bwidth=["\']([\d.]+)', text)
+            h = re.search(r'\bheight=["\']([\d.]+)', text)
+            if w and h:
+                info.update(width=int(float(w.group(1))), height=int(float(h.group(1))), has_transparency=True)
+            elif view:
+                info.update(width=int(float(view.group(1))), height=int(float(view.group(2))), has_transparency=True)
+        elif suffix in (".webp", ".gif"):
+            cmd = [TOOLING["ffprobe_bin"], "-v", "error", "-select_streams", "v:0",
+                   "-show_entries", "stream=width,height,pix_fmt", "-of", "json", str(path)]
+            out = subprocess.run(cmd, capture_output=True, text=True, check=False)
+            if out.returncode == 0:
+                streams = json.loads(out.stdout).get("streams", [])
+                if streams:
+                    s = streams[0]
+                    info.update(width=s.get("width"), height=s.get("height"),
+                                has_transparency="alpha" in str(s.get("pix_fmt", "")).lower())
+    except (OSError, struct.error, ValueError, json.JSONDecodeError):
+        pass
+    if info["width"] is not None and info["height"] is not None:
+        info["dimensions"] = f"{info['width']}x{info['height']}"
+    else:
+        info["dimensions"] = None
+    return info
+
+
+def asset_type_for(rel_path: str) -> str:
+    parts = Path(rel_path).parts
+    category = parts[1] if len(parts) > 2 and parts[0] == "assets" else "uncategorized"
+    ext = Path(rel_path).suffix.lower().lstrip(".")
+    if category in TOOLING_DIRS:
+        return f"tooling-{category}"
+    if category == "maps":
+        return "map"
+    if ext in ("png", "jpg", "jpeg", "webp", "gif", "svg"):
+        return f"{category}-image" if category in ASSET_CATEGORIES else "image"
+    if ext in ("mp3", "wav", "m4a", "ogg"):
+        return "audio"
+    if ext in ("mp4", "mov", "webm"):
+        return "video"
+    return ext or "file"
+
+
+def canonical_manifest(manifest: dict) -> dict:
+    """Production content only; excludes outputs and approval state."""
+    return {k: v for k, v in manifest.items()
+            if k not in ("approval", "content_fingerprint", "previews", "exports", "assets_scanned_at")}
+
+
+def content_fingerprint(pdir: Path) -> str:
+    manifest = read_json(pdir / "manifest.json")
+    parts = {"manifest": canonical_manifest(manifest), "files": {}}
+    skip_dirs = {".hyperframes", "preview", "final", "__pycache__", ".git"}
+    for path in sorted(pdir.rglob("*")):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(pdir)
+        if any(part in skip_dirs or part.startswith(".") for part in rel.parts):
+            continue
+        if rel.as_posix() == "manifest.json":
+            continue
+        parts["files"][rel.as_posix()] = sha256_file(path)
+    blob = json.dumps(parts, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    return hashlib.sha256(blob).hexdigest()
+
+
+def cmd_init_project(args: argparse.Namespace) -> None:
+    slug = args.slug
+    pdir = ROOT / STUDIO["projects_dir"] / slug
+    if pdir.exists():
+        if not args.force:
+            fail(f"Project already exists: {pdir} (use --force to replace)")
+        shutil.rmtree(pdir)
+
+    style = load_style(args.style)
+    aspect = args.aspect
+    if aspect not in ASPECT_RESOLUTIONS:
+        fail(f"Unknown aspect ratio '{aspect}'. Available: {', '.join(ASPECT_RESOLUTIONS)}")
+    res = ASPECT_RESOLUTIONS[aspect]
+    language = args.language
+    fps = STUDIO["defaults"]["fps"]
+    title = args.title or slug.replace("-", " ").title()
+    duration = args.duration if args.duration is not None else 1.0
+
+    # Seed offline vendor assets and fonts from proven local sources.
+    for item in TOOLING["seed_assets"]:
+        src = (ROOT / item["src"]).resolve()
+        dst = pdir / item["dst"]
+        if not src.is_file():
+            fail(f"Seed asset missing: {src}")
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
+    fonts_src = (ROOT / TOOLING["seed_fonts_dir"]).resolve()
+    if fonts_src.is_dir():
+        fonts_dst = pdir / "assets" / "fonts"
+        fonts_dst.mkdir(parents=True, exist_ok=True)
+        for f in sorted(fonts_src.iterdir()):
+            if f.is_file() and f.suffix.lower() in (".ttf", ".otf", ".woff2", ".css"):
+                shutil.copy2(f, fonts_dst / f.name)
+
+    project = {
+        "schema_version": 1,
+        "id": slug,
+        "title": title,
+        "style": style["id"],
+        "language": language,
+        "aspect_ratio": aspect,
+        "width": res["width"],
+        "height": res["height"],
+        "fps": fps,
+        "duration_seconds": 0.0,
+        "target_duration_seconds": args.duration,
+        "target_audience": args.audience,
+        "status": "initialized",
+        "created_at": now_iso(),
+        "paths": {
+            "script": "script",
+            "storyboard": "storyboard",
+            "assets": "assets",
+            "asset_categories": {c: f"assets/{c}" for c in ASSET_CATEGORIES},
+            "scenes": "scenes",
+            "audio": "audio",
+            "subtitles": "subtitles",
+            "preview": "preview",
+            "final": "final"
+        },
+        "narration": {
+            "voice": STUDIO["defaults"]["voice"],
+            "rate": STUDIO["defaults"]["rate"],
+            "pitch": STUDIO["defaults"]["pitch"],
+            "subtitles": STUDIO["defaults"]["subtitles"]
+        }
+    }
+    manifest = {
+        "schema_version": 1,
+        "project_id": slug,
+        "revision": 1,
+        "style": style["id"],
+        "content_fingerprint": None,
+        "assets": [],
+        "scenes": [],
+        "previews": [],
+        "approval": {
+            "status": "pending",
+            "timestamp": None,
+            "approved_preview_version": None,
+            "content_fingerprint": None
+        },
+        "exports": []
+    }
+    hyperframes = {
+        "$schema": "https://hyperframes.heygen.com/schema/hyperframes.json",
+        "registry": "https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry",
+        "paths": {
+            "blocks": "scenes",
+            "components": "scenes/components",
+            "assets": "assets"
+        },
+        "media": {"autoProxy": True},
+        "authoringSkill": "hyperframes"
+    }
+    cli = TOOLING["hyperframes_cli"]
+    package = {
+        "name": slug,
+        "private": True,
+        "type": "module",
+        "scripts": {
+            "dev": f"npx --yes {cli} preview",
+            "check": f"npx --yes {cli} check",
+            "snapshot": f"npx --yes {cli} snapshot",
+            "render": f"npx --yes {cli} render"
+        }
+    }
+    orientation = "landscape" if res["width"] > res["height"] else "portrait" if res["height"] > res["width"] else "square"
+    index_html = f"""<!doctype html>
+<html lang="{language}" data-resolution="{orientation}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width={res['width']}, height={res['height']}" />
+    <title>{title}</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/vendor/MotionPathPlugin.min.js"></script>
+    <style>
+      * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+      html, body {{ width: {res['width']}px; height: {res['height']}px; overflow: hidden; background: {style['palette']['background']}; }}
+      #root {{ position: relative; width: {res['width']}px; height: {res['height']}px; overflow: hidden; background: {style['palette']['background']}; }}
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="{duration:g}"
+      data-fps="{fps}"
+      data-width="{res['width']}"
+      data-height="{res['height']}"
+    ></div>
+    <script>
+      window.__timelines = window.__timelines || {{}};
+      window.__timelines["main"] = gsap.timeline({{ paused: true }});
+    </script>
+  </body>
+</html>
+"""
+    write_json(pdir / "project.json", project)
+    write_json(pdir / "manifest.json", manifest)
+    write_json(pdir / "hyperframes.json", hyperframes)
+    write_json(pdir / "package.json", package)
+    (pdir / "index.html").write_text(index_html, encoding="utf-8")
+    manifest["content_fingerprint"] = content_fingerprint(pdir)
+    write_json(pdir / "manifest.json", manifest)
+    print(f"Created project: {pdir}")
+    print(f"  style={style['id']}  aspect={aspect}  {res['width']}x{res['height']}@{fps}  language={language}")
+    print("  Empty content directories are created lazily when scenes/assets/narration are added.")
+
+
+def cmd_asset_scan(args: argparse.Namespace) -> None:
+    pdir = project_dir(args.slug)
+    mpath = pdir / "manifest.json"
+    manifest = read_json(mpath)
+    assets_root = pdir / "assets"
+    existing = {a.get("path"): a for a in manifest.get("assets", []) if a.get("path")}
+    scanned = []
+
+    if assets_root.is_dir():
+        for path in sorted(assets_root.rglob("*")):
+            if not path.is_file() or path.name.startswith("."):
+                continue
+            rel = path.relative_to(pdir).as_posix()
+            category = path.relative_to(assets_root).parts[0]
+            if category in TOOLING_DIRS and not args.include_tooling:
+                continue
+            prev = existing.get(rel, {})
+            info = image_info(path)
+            entry = {
+                "path": rel,
+                "filename": path.name,
+                "asset_type": asset_type_for(rel),
+                "description": prev.get("description", ""),
+                "related_character": prev.get("related_character", ""),
+                "related_location": prev.get("related_location", ""),
+                "scenes_used": prev.get("scenes_used", []),
+                "dimensions": info["dimensions"],
+                "has_transparency": info["has_transparency"],
+                "size_bytes": path.stat().st_size,
+                "sha256": sha256_file(path),
+                "status": "available",
+                "notes": prev.get("notes", "")
+            }
+            if info["width"] is not None:
+                entry["width"] = info["width"]
+                entry["height"] = info["height"]
+            scanned.append(entry)
+
+    scanned_paths = {a["path"] for a in scanned}
+    for prev in existing.values():
+        if prev["path"] not in scanned_paths:
+            updated = dict(prev)
+            updated["status"] = "missing"
+            scanned.append(updated)
+    scanned.sort(key=lambda a: a["path"])
+    manifest["assets"] = scanned
+    manifest["content_fingerprint"] = content_fingerprint(pdir)
+    write_json(mpath, manifest)
+
+    print(f"Scanned {len(scanned)} asset(s) in {pdir}")
+    for a in scanned:
+        dims = a.get("dimensions") or "n/a"
+        alpha = "alpha" if a.get("has_transparency") else ""
+        print(f"  [{a['status']}] {a['path']}  {a['asset_type']}  {dims} {alpha}".rstrip())
+
+    # Report storyboard requirements that are not yet satisfied, if a plan exists.
+    plan_path = pdir / "storyboard" / "plan.json"
+    if plan_path.is_file():
+        plan = read_json(plan_path)
+        names = {a["filename"].lower() for a in scanned if a.get("status") == "available"}
+        required = set()
+        for scene in plan.get("scenes", []):
+            for item in scene.get("required_assets", []):
+                name = item.get("filename") if isinstance(item, dict) else str(item)
+                if name:
+                    required.add(name)
+        missing = sorted(name for name in required if Path(name).name.lower() not in names)
+        if missing:
+            print(f"Missing required assets ({len(missing)}):")
+            for name in missing:
+                print(f"  - {name}")
+        elif required:
+            print("All storyboard-required assets are present.")
+
+
+def cmd_fingerprint(args: argparse.Namespace) -> None:
+    pdir = project_dir(args.slug)
+    digest = content_fingerprint(pdir)
+    manifest = read_json(pdir / "manifest.json")
+    if args.check:
+        approved = manifest.get("approval", {}).get("content_fingerprint")
+        ok = bool(approved) and approved == digest
+        print(f"fingerprint: {digest}")
+        print(f"approval matches current content: {ok}")
+        if not ok:
+            raise SystemExit(1)
+    else:
+        print(digest)
+
+
+def _check_ref(ref: str, html_file: Path, pdir: Path) -> str | None:
+    if not ref or ref.startswith(("http://", "https://", "data:", "//")):
+        return None
+    ref = ref.split("?")[0].split("#")[0]
+    if (html_file.parent / ref).is_file() or (pdir / ref).is_file():
+        return None
+    return ref
+
+
+def cmd_preflight(args: argparse.Namespace) -> None:
+    pdir = project_dir(args.slug)
+    errors: list[str] = []
+    checks: list[str] = []
+    project_path = pdir / "project.json"
+    manifest_path = pdir / "manifest.json"
+    index_path = pdir / "index.html"
+
+    if not project_path.is_file():
+        fail(f"Missing {project_path}")
+    project = read_json(project_path)
+    if not manifest_path.is_file():
+        errors.append("Missing manifest.json")
+        manifest = {}
+    else:
+        manifest = read_json(manifest_path)
+
+    style_id = project.get("style")
+    try:
+        load_style(style_id)
+        checks.append(f"style: {style_id}")
+    except SystemExit:
+        errors.append(f"Unknown style: {style_id}")
+
+    if not index_path.is_file():
+        errors.append("Missing root index.html")
+    else:
+        html = index_path.read_text(encoding="utf-8")
+        for attr in ("data-composition-id", "data-width", "data-height", "data-fps", "data-duration"):
+            if attr not in html:
+                errors.append(f"Root index.html missing {attr}")
+        m = re.search(r'data-duration="([\d.]+)"', html)
+        if m and float(m.group(1)) <= 0:
+            errors.append("Root data-duration must be > 0")
+        checks.append("root composition attributes")
+
+    for fname in ("hyperframes.json", "package.json"):
+        if not (pdir / fname).is_file():
+            errors.append(f"Missing {fname}")
+    checks.append("HyperFrames config and package scripts")
+
+    # Resolve composition and media references in root + scene HTML.
+    html_files = [index_path] + sorted((pdir / "scenes").glob("*.html")) if (pdir / "scenes").is_dir() else [index_path]
+    seen_ids: set[str] = set()
+    for hfile in html_files:
+        text = hfile.read_text(encoding="utf-8")
+        id_m = re.search(r'data-composition-id="([^"]+)"', text)
+        if id_m:
+            cid = id_m.group(1)
+            if cid in seen_ids:
+                errors.append(f"Duplicate composition id '{cid}' in {hfile.relative_to(pdir)}")
+            seen_ids.add(cid)
+        for ref in ATTR_RE.findall(text):
+            broken = _check_ref(ref, hfile, pdir)
+            if broken:
+                errors.append(f"Broken reference '{broken}' in {hfile.relative_to(pdir).as_posix()}")
+    checks.append(f"references across {len(html_files)} composition file(s)")
+
+    assets = manifest.get("assets", [])
+    for a in assets:
+        rel = a.get("path", "")
+        status = a.get("status")
+        exists = (pdir / rel).is_file() if rel else False
+        if status == "available" and not exists:
+            errors.append(f"Manifest asset marked available but missing: {rel}")
+        elif status == "missing" and exists:
+            errors.append(f"Manifest asset marked missing but present (run asset-scan): {rel}")
+    checks.append(f"{len(assets)} manifest asset(s)")
+
+    approval = manifest.get("approval", {})
+    if approval.get("status") == "approved":
+        digest = content_fingerprint(pdir)
+        if approval.get("content_fingerprint") != digest:
+            errors.append("Approval invalid: production content changed since approval")
+        version = approval.get("approved_preview_version")
+        if not version:
+            errors.append("Approval missing approved_preview_version")
+        else:
+            pv = next((p for p in manifest.get("previews", []) if p.get("version") == version), None)
+            if not pv or not (pdir / pv.get("path", "")).is_file():
+                errors.append(f"Approved preview version '{version}' not found")
+        checks.append("approval gate")
+    else:
+        checks.append("approval gate (pending)")
+
+    result = {"ok": not errors, "checks": checks, "errors": errors}
+    if args.json:
+        print(json.dumps(result, indent=2))
+    else:
+        for item in checks:
+            print(f"[OK] {item}")
+        for err in errors:
+            print(f"[ERROR] {err}")
+        print(f"PREFLIGHT: {'PASS' if not errors else 'FAIL'} ({len(errors)} error(s))")
+    if errors:
+        raise SystemExit(1)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Animation Studio production engine")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p = sub.add_parser("init-project", help="Create a new isolated video project")
+    p.add_argument("slug")
+    p.add_argument("--style", default=STUDIO["default_style"])
+    p.add_argument("--title", default=None)
+    p.add_argument("--language", default=STUDIO["defaults"]["language"])
+    p.add_argument("--aspect", default=STUDIO["defaults"]["aspect_ratio"])
+    p.add_argument("--duration", type=float, default=None)
+    p.add_argument("--audience", default="")
+    p.add_argument("--force", action="store_true")
+    p.set_defaults(func=cmd_init_project)
+
+    p = sub.add_parser("asset-scan", help="Scan supplied assets and update manifest.json")
+    p.add_argument("slug")
+    p.add_argument("--include-tooling", action="store_true")
+    p.set_defaults(func=cmd_asset_scan)
+
+    p = sub.add_parser("fingerprint", help="Compute or verify the production content fingerprint")
+    p.add_argument("slug")
+    p.add_argument("--check", action="store_true", help="Compare with approved fingerprint")
+    p.set_defaults(func=cmd_fingerprint)
+
+    p = sub.add_parser("preflight", help="Run structural and approval preflight checks")
+    p.add_argument("slug")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_preflight)
+
+    args = parser.parse_args()
+    args.func(args)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,199 @@
+<template>
+  <style>
+    @import url("assets/fonts/fonts.css");
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 240px;
+      overflow: hidden;
+      pointer-events: none;
+      font-family: "Mukta", sans-serif;
+    }
+    .caption-safe {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      bottom: 64px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .caption-line {
+      position: absolute;
+      max-width: 1360px;
+      padding: 12px 28px;
+      border-radius: 10px;
+      background: rgba(5, 3, 2, 0.72);
+      border: 1px solid rgba(231, 199, 147, 0.28);
+      color: #ffcc00;
+      font-size: 38px;
+      font-weight: 600;
+      line-height: 1.35;
+      text-align: center;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="240">
+    <div class="caption-safe">
+      <div class="caption-line" id="cap-0">नेपालका हिमालहरूबीच</div>
+      <div class="caption-line" id="cap-1">एउटा यस्तो आवाज छ</div>
+      <div class="caption-line" id="cap-2">जुन पुस्तौँदेखि गुञ्जिरहेको छ।</div>
+      <div class="caption-line" id="cap-3">एउटा आवाज</div>
+      <div class="caption-line" id="cap-4">जसले एउटा समुदायको कथा बोकेको छ।</div>
+      <div class="caption-line" id="cap-5">त्यो हो</div>
+      <div class="caption-line" id="cap-6">डम्फु!</div>
+      <div class="caption-line" id="cap-7">देख्दा सामान्य</div>
+      <div class="caption-line" id="cap-8">तर यसको अर्थ निकै गहिरो छ।</div>
+      <div class="caption-line" id="cap-9">डम्फु तामाङ समुदायसँग गहिरो रूपमा जोडिएको परम्परागत बाजा हो।</div>
+      <div class="caption-line" id="cap-10">तर</div>
+      <div class="caption-line" id="cap-11">यो केवल संगीत बजाउने साधन मात्र होइन।</div>
+      <div class="caption-line" id="cap-12">यो हो</div>
+      <div class="caption-line" id="cap-13">पहिचान।</div>
+      <div class="caption-line" id="cap-14">इतिहास।</div>
+      <div class="caption-line" id="cap-15">र परम्परा।</div>
+      <div class="caption-line" id="cap-16">तर</div>
+      <div class="caption-line" id="cap-17">यसको सुरुवात कसरी भयो?</div>
+      <div class="caption-line" id="cap-18">तामाङ समुदायमा प्रचलित एउटा मौखिक किंवदन्तीअनुसार</div>
+      <div class="caption-line" id="cap-19">पेङ्दोर्जे नामका एक पुर्खासँग यसको उत्पत्तिको कथा जोडिएको छ।</div>
+      <div class="caption-line" id="cap-20">एक दिन</div>
+      <div class="caption-line" id="cap-21">सिकारबाट फर्किएपछि</div>
+      <div class="caption-line" id="cap-22">उनले एउटा यस्तो विचार गरे</div>
+      <div class="caption-line" id="cap-23">जसले एउटा नयाँ धुनको जन्म गरायो।</div>
+      <div class="caption-line" id="cap-24">काठ</div>
+      <div class="caption-line" id="cap-25">छाला</div>
+      <div class="caption-line" id="cap-26">र मानिसका हातहरू।</div>
+      <div class="caption-line" id="cap-27">यसरी तयार भयो</div>
+      <div class="caption-line" id="cap-28">डम्फु।</div>
+      <div class="caption-line" id="cap-29">र</div>
+      <div class="caption-line" id="cap-30">जन्मियो एउटा नयाँ लय!</div>
+      <div class="caption-line" id="cap-31">र त्यो आवाज</div>
+      <div class="caption-line" id="cap-32">बिस्तारै एउटा ठूलो परम्परा बन्यो।</div>
+      <div class="caption-line" id="cap-33">गीत</div>
+      <div class="caption-line" id="cap-34">नाच</div>
+      <div class="caption-line" id="cap-35">हाँसो</div>
+      <div class="caption-line" id="cap-36">र कथाहरू।</div>
+      <div class="caption-line" id="cap-37">डम्फुको लयसँगै विकसित हुँदै गयो</div>
+      <div class="caption-line" id="cap-38">तामाङ सेलो।</div>
+      <div class="caption-line" id="cap-39">यो केवल नाच्ने संगीत होइन</div>
+      <div class="caption-line" id="cap-40">यो त आफ्नो भाषा, भावना र पहिचान व्यक्त गर्ने माध्यम हो!</div>
+      <div class="caption-line" id="cap-41">समय बदलियो</div>
+      <div class="caption-line" id="cap-42">पुस्ताहरू बदलिँदै गए</div>
+      <div class="caption-line" id="cap-43">तर डम्फुको लय रोकिएन।</div>
+      <div class="caption-line" id="cap-44">किनकि संस्कृति भनेको किताबमा लेखिएको इतिहास मात्र होइन।</div>
+      <div class="caption-line" id="cap-45">यो त पुस्तौँदेखि हस्तान्तरण हुँदै आएको सम्पदा हो।</div>
+      <div class="caption-line" id="cap-46">डम्फु केवल एउटा बाजा होइन</div>
+      <div class="caption-line" id="cap-47">यो त</div>
+      <div class="caption-line" id="cap-48">तामाङ समुदायको धड्कन हो!</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      gsap.set(".caption-line", { opacity: 0, y: 8 });
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#cap-0", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 0.400);
+      tl.to("#cap-0", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 2.709);
+      tl.to("#cap-1", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 2.839);
+      tl.to("#cap-1", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 4.937);
+      tl.to("#cap-2", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 5.117);
+      tl.to("#cap-2", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 7.932);
+      tl.to("#cap-3", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 8.112);
+      tl.to("#cap-3", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 9.690);
+      tl.to("#cap-4", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 9.870);
+      tl.to("#cap-4", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 13.036);
+      tl.to("#cap-5", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 13.216);
+      tl.to("#cap-5", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 14.468);
+      tl.to("#cap-6", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 14.648);
+      tl.to("#cap-6", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 16.005);
+      tl.to("#cap-7", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 17.000);
+      tl.to("#cap-7", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 18.814);
+      tl.to("#cap-8", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 18.944);
+      tl.to("#cap-8", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 21.589);
+      tl.to("#cap-9", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 21.769);
+      tl.to("#cap-9", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 27.214);
+      tl.to("#cap-10", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 27.394);
+      tl.to("#cap-10", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 28.529);
+      tl.to("#cap-11", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 28.709);
+      tl.to("#cap-11", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 32.110);
+      tl.to("#cap-12", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 32.290);
+      tl.to("#cap-12", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 33.581);
+      tl.to("#cap-13", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 33.761);
+      tl.to("#cap-13", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 35.105);
+      tl.to("#cap-14", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 35.285);
+      tl.to("#cap-14", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 36.706);
+      tl.to("#cap-15", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 36.886);
+      tl.to("#cap-15", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 38.581);
+      tl.to("#cap-16", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 39.600);
+      tl.to("#cap-16", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 40.737);
+      tl.to("#cap-17", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 40.867);
+      tl.to("#cap-17", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 43.369);
+      tl.to("#cap-18", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 43.549);
+      tl.to("#cap-18", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 48.004);
+      tl.to("#cap-19", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 48.184);
+      tl.to("#cap-19", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 53.135);
+      tl.to("#cap-20", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 53.315);
+      tl.to("#cap-20", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 54.658);
+      tl.to("#cap-21", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 54.838);
+      tl.to("#cap-21", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 57.236);
+      tl.to("#cap-22", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 57.416);
+      tl.to("#cap-22", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 59.905);
+      tl.to("#cap-23", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 60.085);
+      tl.to("#cap-23", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 63.070);
+      tl.to("#cap-24", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 64.100);
+      tl.to("#cap-24", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 65.172);
+      tl.to("#cap-25", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 65.302);
+      tl.to("#cap-25", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 66.528);
+      tl.to("#cap-26", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 66.708);
+      tl.to("#cap-26", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 68.767);
+      tl.to("#cap-27", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 68.947);
+      tl.to("#cap-27", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 70.903);
+      tl.to("#cap-28", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 71.083);
+      tl.to("#cap-28", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 72.426);
+      tl.to("#cap-29", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 72.606);
+      tl.to("#cap-29", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 73.741);
+      tl.to("#cap-30", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 73.921);
+      tl.to("#cap-30", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 76.189);
+      tl.to("#cap-31", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 78.100);
+      tl.to("#cap-31", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 79.810);
+      tl.to("#cap-32", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 79.940);
+      tl.to("#cap-32", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 82.924);
+      tl.to("#cap-33", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 83.104);
+      tl.to("#cap-33", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 84.239);
+      tl.to("#cap-34", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 84.419);
+      tl.to("#cap-34", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 85.580);
+      tl.to("#cap-35", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 85.760);
+      tl.to("#cap-35", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 87.076);
+      tl.to("#cap-36", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 87.256);
+      tl.to("#cap-36", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 88.848);
+      tl.to("#cap-37", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 89.028);
+      tl.to("#cap-37", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 92.155);
+      tl.to("#cap-38", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 92.335);
+      tl.to("#cap-38", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 93.965);
+      tl.to("#cap-39", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 94.145);
+      tl.to("#cap-39", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 96.726);
+      tl.to("#cap-40", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 96.906);
+      tl.to("#cap-40", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 101.491);
+      tl.to("#cap-41", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 102.500);
+      tl.to("#cap-41", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 104.365);
+      tl.to("#cap-42", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 104.495);
+      tl.to("#cap-42", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 106.816);
+      tl.to("#cap-43", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 106.996);
+      tl.to("#cap-43", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 109.446);
+      tl.to("#cap-44", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 109.626);
+      tl.to("#cap-44", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 114.355);
+      tl.to("#cap-45", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 114.535);
+      tl.to("#cap-45", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 118.600);
+      tl.to("#cap-46", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 118.780);
+      tl.to("#cap-46", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 121.425);
+      tl.to("#cap-47", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 121.605);
+      tl.to("#cap-47", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 122.818);
+      tl.to("#cap-48", { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 122.998);
+      tl.to("#cap-48", { opacity: 0, y: -6, duration: 0.18, ease: "power2.in" }, 125.566);
+      tl.to({}, { duration: 0.01 }, 126.500);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

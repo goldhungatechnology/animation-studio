@@ -1,0 +1,210 @@
+<template>
+  <style>
+    @import url("assets/fonts/fonts.css");
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #050302;
+      color: #fbf0de;
+      font-family: "Mukta", sans-serif;
+    }
+    .stage-3d {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      perspective: 1200px;
+      transform-style: preserve-3d;
+    }
+    .bg-glow {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 48% 48%, rgba(138, 75, 42, 0.36) 0%, rgba(45, 22, 10, 0.22) 36%, rgba(5, 3, 2, 1) 74%);
+    }
+    .floor-shadow {
+      position: absolute;
+      left: 50%;
+      top: 79%;
+      width: 660px;
+      height: 110px;
+      margin-left: -330px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 72%);
+    }
+    .damphu-hero {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: 860px;
+      height: 860px;
+      margin-left: -430px;
+      margin-top: -430px;
+      transform-style: preserve-3d;
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, black 36%, transparent 66%);
+      mask-image: radial-gradient(circle at 50% 50%, black 36%, transparent 66%);
+    }
+    .damphu-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .rings-svg {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: 960px;
+      height: 960px;
+      margin-left: -480px;
+      margin-top: -480px;
+      pointer-events: none;
+    }
+    .callouts {
+      position: absolute;
+      right: 120px;
+      top: 260px;
+      width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .pillar {
+      border-left: 4px solid #e7c793;
+      padding: 14px 24px;
+      background: rgba(15, 9, 5, 0.65);
+      opacity: 0;
+    }
+    .pillar-ne {
+      font-family: "Anek Devanagari", "Mukta", sans-serif;
+      font-size: 46px;
+      font-weight: 700;
+      color: #fbf0de;
+      line-height: 1.15;
+    }
+    .pillar-en {
+      font-size: 28px;
+      letter-spacing: 0.14em;
+      color: #e7c793;
+      text-transform: uppercase;
+    }
+    .scene-tag {
+      position: absolute;
+      left: 120px;
+      top: 100px;
+      opacity: 0;
+    }
+    .scene-tag-num {
+      font-size: 28px;
+      letter-spacing: 0.18em;
+      color: #e7c793;
+      text-transform: uppercase;
+    }
+    .scene-tag-title {
+      font-family: "Anek Devanagari", "Mukta", sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #fbf0de;
+    }
+    .scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 50% 46%, rgba(0, 0, 0, 0) 44%, rgba(4, 2, 1, 0.35) 76%, rgba(2, 1, 0, 0.78) 100%);
+    }
+    .grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: url("assets/textures/grain.png") repeat;
+      opacity: 0.09;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s2" data-width="1920" data-height="1080">
+    <div class="stage-3d" id="s2-stage">
+      <div class="bg-glow" id="s2-bg"></div>
+      <div class="floor-shadow" id="s2-shadow"></div>
+
+      <svg class="rings-svg" viewBox="0 0 960 960">
+        <circle id="s2-wave-1" cx="480" cy="480" r="220" fill="none" stroke="#e7c793" stroke-width="2.5" opacity="0" />
+        <circle id="s2-wave-2" cx="480" cy="480" r="220" fill="none" stroke="#e7c793" stroke-width="2" opacity="0" />
+        <circle id="s2-wave-3" cx="480" cy="480" r="220" fill="none" stroke="#8a4b2a" stroke-width="2" opacity="0" />
+      </svg>
+
+      <div class="damphu-hero" id="s2-damphu">
+        <img src="assets/objects/obj_01_damphu_hero_3d.png" alt="Tamang Damphu instrument" />
+      </div>
+
+      <div class="callouts">
+        <div class="pillar" id="s2-p1">
+          <div class="pillar-ne">पहिचान</div>
+          <div class="pillar-en">Identity</div>
+        </div>
+        <div class="pillar" id="s2-p2">
+          <div class="pillar-ne">इतिहास</div>
+          <div class="pillar-en">History</div>
+        </div>
+        <div class="pillar" id="s2-p3">
+          <div class="pillar-ne">परम्परा</div>
+          <div class="pillar-en">Tradition</div>
+        </div>
+      </div>
+
+      <div class="scrim"></div>
+      <div class="grain"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      gsap.set("#s2-stage", { opacity: 0 });
+      gsap.set("#s2-damphu", { scale: 0.9, rotateY: -3, rotateX: 2, x: 0 });
+      gsap.set(["#s2-p1", "#s2-p2", "#s2-p3"], { x: 40, opacity: 0 });
+
+      const tl = gsap.timeline({ paused: true });
+
+      tl.to("#s2-stage", { opacity: 1, duration: 0.8, ease: "power2.out" }, 0);
+
+      // 2.5D orbit/tilt simulation across the scene
+      tl.to("#s2-damphu", {
+        x: -160,
+        scale: 1.02,
+        rotateY: 3,
+        rotateX: -1.5,
+        duration: 11.0,
+        ease: "sine.inOut"
+      }, 0.5);
+      tl.to("#s2-damphu", {
+        scale: 1.07,
+        rotateY: -2.5,
+        rotateX: 1.5,
+        duration: 10.5,
+        ease: "sine.inOut"
+      }, 11.5);
+      tl.to("#s2-shadow", { x: -160, scaleX: 1.08, duration: 11.0, ease: "sine.inOut" }, 0.5);
+
+      // Membrane acoustic vibration waves
+      tl.to("#s2-wave-1", { attr: { r: 420 }, opacity: 0.65, duration: 1.4, ease: "power2.out" }, 4.5);
+      tl.to("#s2-wave-1", { opacity: 0, duration: 1.0, ease: "sine.in" }, 5.6);
+
+      tl.to("#s2-wave-2", { attr: { r: 440 }, opacity: 0.6, duration: 1.4, ease: "power2.out" }, 11.2);
+      tl.to("#s2-wave-2", { opacity: 0, duration: 1.0, ease: "sine.in" }, 12.3);
+
+      tl.to("#s2-wave-3", { attr: { r: 460 }, opacity: 0.7, duration: 1.5, ease: "power2.out" }, 16.5);
+      tl.to("#s2-wave-3", { opacity: 0, duration: 1.0, ease: "sine.in" }, 17.7);
+
+      // Callout pillars synced to "पहिचान। इतिहास। र परम्परा।"
+      tl.to("#s2-p1", { opacity: 1, x: 0, duration: 0.8, ease: "power2.out" }, 15.8);
+      tl.to("#s2-p2", { opacity: 1, x: 0, duration: 0.8, ease: "power2.out" }, 17.6);
+      tl.to("#s2-p3", { opacity: 1, x: 0, duration: 0.8, ease: "power2.out" }, 19.3);
+
+      tl.to("#s2-stage", { opacity: 0, duration: 0.7, ease: "power2.in" }, 21.9);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s2"] = tl;
+    })();
+  </script>
+</template>

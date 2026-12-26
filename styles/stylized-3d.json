@@ -1,0 +1,68 @@
+{
+  "id": "stylized-3d",
+  "name": "Stylized 3D",
+  "default": false,
+  "summary": "Expressive characters and environments, strong silhouettes, attractive colors and a consistent illustrated 3D-looking identity.",
+  "palette": {
+    "background": "#141a2e",
+    "foreground": "#fff8ec",
+    "accent": "#ffb35c",
+    "secondary": "#5ec8c8",
+    "shadow": "#0b1020",
+    "scrim": "radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 48%, rgba(8,12,28,0.55) 100%)"
+  },
+  "typography": {
+    "heading_family": "Outfit, Anek Devanagari, sans-serif",
+    "body_family": "Mukta, Outfit, sans-serif",
+    "heading_weight": 800,
+    "body_weight": 500
+  },
+  "lighting": {
+    "key": "bright soft key with crisp graphic shadow edges",
+    "fill": "colored bounce fill (teal/amber)",
+    "rim": "clear silhouette rim light",
+    "color_grade": "saturated, clean, consistent hue family across scenes",
+    "shadows": "stylized hard-edged drop shadows under characters and props"
+  },
+  "camera": {
+    "default_movement": "springy push-in with slight arc",
+    "movement_options": ["push-in", "pull-out", "pan", "arc-sim", "tilt-sim"],
+    "parallax_layers": 4,
+    "depth_of_field": "subtle backdrop blur only",
+    "max_rotation_deg": 4,
+    "perspective": "1000px on layered stage"
+  },
+  "motion": {
+    "ease": "back.out(1.4) / power3.out for character beats, sine.inOut for camera",
+    "transition_default": "wipe or scale-match cut",
+    "transition_duration_s": 0.5,
+    "environmental_motion": "bobbing props, looping ambient sway, reactive callout pops",
+    "particles": true,
+    "entry_stagger_s": 0.1
+  },
+  "composition": {
+    "layer_style": "stacked cutout characters/poses + bold SVG shapes + CSS 3D stage",
+    "min_layers_for_depth": 3,
+    "safe_margin_pct": 10,
+    "grain_opacity": 0.02
+  },
+  "asset_policy": {
+    "use_supplied_images": true,
+    "stylize_authentic_photographs": false,
+    "reuse_consistent_character_assets": true,
+    "prefer_pose_sheets_for_characters": true,
+    "single_photo_full_body_animation": "use layered poses or limited rigging (squash/stretch, translation, rotation); do not claim full-body animation from one static photo"
+  },
+  "sound": {
+    "bed": "playful melodic pulse or warm ambient groove",
+    "sfx": "soft pops, clicks, whooshes matched to motion beats"
+  },
+  "principles": [
+    "Strong readable silhouettes and a limited, repeatable palette",
+    "Exaggerated but smooth easing on character and prop beats",
+    "Keep character proportions and costume identical across scenes"
+  ],
+  "boundaries": [
+    "No procedural 3D character rigging; animation comes from supplied poses and layered SVG/CSS 3D"
+  ]
+}

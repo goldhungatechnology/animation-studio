@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "damphu-story",
+  "title": "डम्फुको कथा — The Story of Damphu",
+  "style": "cinematic-3d",
+  "language": "ne",
+  "aspect_ratio": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "duration_seconds": 126.5,
+  "target_duration_seconds": 126.5,
+  "target_audience": "Nepali cultural documentary audience",
+  "asset_sourcing": "manual",
+  "status": "assets_staged",
+  "created_at": "2026-12-26T13:35:00+00:00",
+  "paths": {
+    "script": "script",
+    "storyboard": "storyboard",
+    "assets": "assets",
+    "asset_categories": {
+      "characters": "assets/characters",
+      "environments": "assets/environments",
+      "objects": "assets/objects",
+      "backgrounds": "assets/backgrounds",
+      "maps": "assets/maps"
+    },
+    "scenes": "scenes",
+    "audio": "audio",
+    "subtitles": "subtitles",
+    "preview": "preview",
+    "final": "final"
+  },
+  "narration": {
+    "voice": "ne-NP-HemkalaNeural",
+    "rate": "-4%",
+    "pitch": "+0Hz",
+    "subtitles": true,
+    "subtitle_color": "#ffcc00"
+  }
+}

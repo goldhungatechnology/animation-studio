@@ -1,0 +1,141 @@
+<template>
+  <style>
+    @import url("assets/fonts/fonts.css");
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #050302;
+      color: #fbf0de;
+      font-family: "Mukta", sans-serif;
+    }
+    .stage-3d {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      perspective: 1400px;
+      transform-style: preserve-3d;
+    }
+    .courtyard-bg {
+      position: absolute;
+      inset: -6%;
+      width: 112%;
+      height: 112%;
+    }
+    .courtyard-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .festival-flare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 28% 35%, rgba(231, 199, 147, 0.25) 0%, rgba(5, 3, 2, 0) 48%),
+        radial-gradient(circle at 75% 40%, rgba(138, 75, 42, 0.22) 0%, rgba(5, 3, 2, 0) 50%);
+    }
+    .elder-wrap,
+    .performer-wrap {
+      position: absolute;
+      inset: -6%;
+      width: 112%;
+      height: 112%;
+      opacity: 0;
+    }
+    .elder-wrap img,
+    .performer-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .selo-badge {
+      position: absolute;
+      left: 50%;
+      top: 120px;
+      width: 640px;
+      margin-left: -320px;
+      padding: 18px 28px;
+      border-radius: 12px;
+      background: rgba(5, 3, 2, 0.65);
+      text-align: center;
+      opacity: 0;
+    }
+    .selo-en {
+      font-size: 28px;
+      letter-spacing: 0.22em;
+      color: #e7c793;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .selo-ne {
+      font-family: "Anek Devanagari", "Mukta", sans-serif;
+      font-size: 68px;
+      font-weight: 800;
+      color: #fbf0de;
+      text-shadow: 0 8px 28px rgba(4, 2, 1, 0.9);
+    }
+    .scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 50% 46%, rgba(0, 0, 0, 0) 44%, rgba(4, 2, 1, 0.35) 76%, rgba(2, 1, 0, 0.78) 100%);
+    }
+    .grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: url("assets/textures/grain.png") repeat;
+      opacity: 0.09;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s5" data-width="1920" data-height="1080">
+    <div class="stage-3d" id="s5-stage">
+      <div class="courtyard-bg" id="s5-bg">
+        <img src="assets/environments/env_03_tamang_village_courtyard.png" alt="Tamang village courtyard" />
+      </div>
+      <div class="festival-flare" id="s5-flare"></div>
+
+      <div class="elder-wrap" id="s5-elder">
+        <img src="assets/characters/char_02_tamang_elder_musician.png" alt="Tamang elder musician" />
+      </div>
+      <div class="performer-wrap" id="s5-performer">
+        <img src="assets/characters/char_03_tamang_woman_performer.png" alt="Tamang woman performer" />
+      </div>
+
+      <div class="scrim"></div>
+      <div class="grain"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      gsap.set("#s5-stage", { opacity: 0 });
+      gsap.set("#s5-bg", { scale: 1.04, x: 0 });
+      gsap.set("#s5-elder", { scale: 1.04, x: -20, opacity: 0 });
+      gsap.set("#s5-performer", { scale: 1.05, x: 20, opacity: 0 });
+
+      const tl = gsap.timeline({ paused: true });
+
+      tl.to("#s5-stage", { opacity: 1, duration: 0.8, ease: "power2.out" }, 0);
+      tl.to("#s5-bg", { scale: 1.12, x: -24, duration: 8.5, ease: "sine.inOut" }, 0.2);
+
+      // Full-bleed cross-dissolves with rhythmic Tamang Selo motion
+      tl.to("#s5-elder", { opacity: 1, duration: 1.2, ease: "power2.inOut" }, 6.8);
+      tl.to("#s5-elder", { scale: 1.12, x: 18, duration: 9.5, ease: "sine.inOut" }, 6.8);
+
+      tl.to("#s5-performer", { opacity: 1, duration: 1.2, ease: "power2.inOut" }, 15.2);
+      tl.to("#s5-performer", { scale: 1.13, x: -20, duration: 8.8, ease: "sine.inOut" }, 15.2);
+
+      tl.to("#s5-stage", { opacity: 0, duration: 0.7, ease: "power2.in" }, 23.7);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s5"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,90 @@
+{
+  "id": "zelva-studio",
+  "name": "Zelva Studio — Cinematic Illustrated 2D (2.5D)",
+  "default": false,
+  "summary": "Hand-drawn illustrated 2D animation with controlled ink outlines, flat cel shading and 3D spatial camera movement (2.5D); activated by the zelva-studio skill.",
+  "skill": "zelva-studio",
+  "palette": {
+    "background": "#101828",
+    "foreground": "#f7ecd9",
+    "accent": "#f6c95b",
+    "secondary": "#d96c57",
+    "shadow": "#0b1020",
+    "scene_variants": {
+      "warm": { "key": "#f4a261", "fill": "#2a4d69", "highlight": "#ffd9a0" },
+      "night": { "key": "#3d5a99", "fill": "#141d35", "highlight": "#f6c95b" },
+      "archive": { "key": "#c98a5b", "fill": "#3b2e26", "highlight": "#f3dfbd" }
+    },
+    "scrim": "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 42%, rgba(8,12,24,0.45) 78%, rgba(6,9,18,0.82) 100%)"
+  },
+  "typography": {
+    "heading_family": "Anek Devanagari, Outfit, Georgia, serif",
+    "body_family": "Mukta, Outfit, sans-serif",
+    "heading_weight": 700,
+    "body_weight": 600,
+    "caption_color": "#f6d04d",
+    "caption_outline": "#0b1020"
+  },
+  "lighting": {
+    "key": "directional warm or moonlit key with hard-edged cast shadows",
+    "fill": "controlled cool fill, no glossy specular highlights",
+    "rim": "graphic rim shape separating subject from illustrated background",
+    "color_grade": "matte, rich but controlled; scene-specific palette; warm light beams and dust motes",
+    "shadows": "hard-edged cel shadow shapes, hatching/stippling only where illustration calls for it"
+  },
+  "camera": {
+    "default_movement": "slow spatial push-in or tracking move through layered illustrated planes",
+    "movement_options": ["dolly-in", "dolly-out", "tracking", "pan", "tilt", "push-in", "pull-back", "orbit-sim", "foreground-to-background-reveal"],
+    "parallax_layers": 5,
+    "depth_of_field": "subtle foreground blur and atmospheric haze, never glossy bokeh",
+    "max_rotation_deg": 4,
+    "perspective": "900px-1400px CSS 3D stage with independent plane Z offsets"
+  },
+  "motion": {
+    "ease": "sine.inOut / power2.inOut for camera; snappy power3.out for character beats",
+    "transition_default": "match-cut, whip pan, light-beam wipe or short dissolve",
+    "transition_duration_s": 0.45,
+    "environmental_motion": "drifting dust/embers, flickering lamp light, swaying foliage/cloth, parallax depth",
+    "particles": true,
+    "entry_stagger_s": 0.12,
+    "shot_length_s": [2.0, 4.0]
+  },
+  "composition": {
+    "layer_style": "hand-drawn illustrated 2D planes separated in CSS 3D space",
+    "min_layers_for_depth": 3,
+    "safe_margin_pct": 10,
+    "grain_opacity": 0.05
+  },
+  "asset_policy": {
+    "use_supplied_images": true,
+    "stylize_authentic_photographs": false,
+    "reuse_consistent_character_assets": true,
+    "character_turnaround_required": true,
+    "transparent_layers_required_for_independent_motion": true,
+    "image_generation_api_mandatory": false,
+    "single_photo_full_body_animation": "not supported; use turnaround sheets, pose pairs, separated parts or optional generated motion clips"
+  },
+  "sound": {
+    "bed": "soft orchestral/piano or restrained atmospheric bed under narration",
+    "sfx": "action-matched hits, cloth/footsteps, room tone, light whooshes on transitions"
+  },
+  "principles": [
+    "Cinematic illustrated 2D with 3D spatial camera movement — never a static-image slideshow",
+    "Controlled ink lines, near-natural human proportions, flat cel shading and matte fills",
+    "Camera movement and shot length serve the story; cut every 2-4 s when narratively justified",
+    "Original characters and environments inspired by the general visual language; never copy existing characters, scenes or scripts"
+  ],
+  "avoid": [
+    "Pixar/Disney aesthetics",
+    "Anime aesthetics",
+    "Generic AI cartoon styles",
+    "Glossy CGI or plastic-looking 3D characters",
+    "PowerPoint-style scenes and static slideshows",
+    "Brown/painterly drift and heavy hatching that abandons flat cel shading"
+  ],
+  "boundaries": [
+    "2.5D camera simulation, not a polygon 3D or physics engine; no mandatory Blender/Three.js",
+    "No paid image or video generation API is required; use supplied assets, local free tools or an already-configured generator",
+    "Preview and explicit approval gates from AGENTS.md still apply to Zelva Studio videos"
+  ]
+}

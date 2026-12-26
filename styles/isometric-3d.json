@@ -1,0 +1,68 @@
+{
+  "id": "isometric-3d",
+  "name": "Isometric 3D",
+  "default": false,
+  "summary": "Isometric perspective for miniature cities, buildings, roads, landscapes and animated geographical visualizations.",
+  "palette": {
+    "background": "#0f1c2e",
+    "foreground": "#f2f6fa",
+    "accent": "#f2c06b",
+    "secondary": "#64b5a6",
+    "shadow": "#07101c",
+    "scrim": "linear-gradient(180deg, rgba(7,16,28,0.35) 0%, rgba(7,16,28,0) 35%, rgba(7,16,28,0.65) 100%)"
+  },
+  "typography": {
+    "heading_family": "Outfit, Anek Devanagari, sans-serif",
+    "body_family": "Mukta, Outfit, sans-serif",
+    "heading_weight": 700,
+    "body_weight": 500
+  },
+  "lighting": {
+    "key": "consistent top-left directional light at ~45 degrees",
+    "fill": "cool ambient on shadowed isometric faces",
+    "rim": "subtle edge highlight on roof and terrain tops",
+    "color_grade": "clean miniature-diorama palette with clear face value separation",
+    "shadows": "uniform cast-shadow offset on ground plane"
+  },
+  "camera": {
+    "default_movement": "slow 2.5D drift across the isometric plane",
+    "movement_options": ["iso-pan", "iso-zoom", "iso-tilt-sim", "route-reveal"],
+    "parallax_layers": 3,
+    "depth_of_field": "none",
+    "max_rotation_deg": 0,
+    "perspective": "isometric projection: rotateX(55deg) rotateZ(-45deg) or pre-projected SVG"
+  },
+  "motion": {
+    "ease": "power2.inOut",
+    "transition_default": "map route trace or smooth iso-pan",
+    "transition_duration_s": 0.7,
+    "environmental_motion": "moving markers, animated roads/routes, rising buildings, traffic/particles on paths",
+    "particles": true,
+    "entry_stagger_s": 0.12
+  },
+  "composition": {
+    "layer_style": "SVG isometric tiles/blocks or CSS 3D transformed planes on a fixed grid",
+    "min_layers_for_depth": 3,
+    "safe_margin_pct": 10,
+    "grain_opacity": 0.02
+  },
+  "asset_policy": {
+    "use_supplied_images": true,
+    "stylize_authentic_photographs": false,
+    "reuse_consistent_character_assets": true,
+    "prefer_flat_top_down_or_iso_maps": true,
+    "single_photo_full_body_animation": "not applicable; use map markers and isometric props"
+  },
+  "sound": {
+    "bed": "gentle rhythmic ambient bed",
+    "sfx": "light map clicks, route whooshes, building pops"
+  },
+  "principles": [
+    "One consistent projection angle across the entire film",
+    "All shadows cast in the same direction; all faces use three consistent value steps",
+    "Animate routes, growth and reveals on the map rather than rotating the whole world freely"
+  ],
+  "boundaries": [
+    "True 3D geometry and free orbit cameras are out of scope; use fixed-angle CSS 3D / SVG isometric layers"
+  ]
+}

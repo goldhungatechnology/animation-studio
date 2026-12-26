@@ -1,0 +1,11 @@
+{
+  "name": "animation-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "python3 tools/studio.py",
+    "doctor": "npx --yes hyperframes@0.10.70 doctor",
+    "check": "npx --yes hyperframes@0.10.70 check",
+    "render": "npx --yes hyperframes@0.10.70 render"
+  }
+}

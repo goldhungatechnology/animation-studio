@@ -1,0 +1,68 @@
+{
+  "id": "cinematic-3d",
+  "name": "Cinematic 3D",
+  "default": true,
+  "summary": "Cinematic lighting, atmospheric depth, dramatic camera movement and rich color grading using layered 2.5D/CSS-3D/SVG compositions.",
+  "palette": {
+    "background": "#050302",
+    "foreground": "#fbf0de",
+    "accent": "#e7c793",
+    "secondary": "#8a4b2a",
+    "shadow": "#040201",
+    "scrim": "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 44%, rgba(4,2,1,0.35) 76%, rgba(2,1,0,0.78) 100%)"
+  },
+  "typography": {
+    "heading_family": "Playfair Display, Georgia, serif",
+    "body_family": "Outfit, Mukta, sans-serif",
+    "heading_weight": 500,
+    "body_weight": 400
+  },
+  "lighting": {
+    "key": "warm directional light with long soft shadows",
+    "fill": "low cool ambient fill",
+    "rim": "subtle warm rim separation on foreground layers",
+    "color_grade": "warm highlights, deep shadow roll-off, restrained grain overlay",
+    "shadows": "layered drop shadows and cast shadow shapes on ground planes"
+  },
+  "camera": {
+    "default_movement": "slow push-in with gentle vertical drift",
+    "movement_options": ["push-in", "pull-out", "pan", "orbit-sim", "tilt-sim"],
+    "parallax_layers": 4,
+    "depth_of_field": "foreground blur and atmospheric haze on distant layers",
+    "max_rotation_deg": 3,
+    "perspective": "1200px on layered stage"
+  },
+  "motion": {
+    "ease": "power2.inOut / sine.inOut",
+    "transition_default": "cross-dissolve with light leak",
+    "transition_duration_s": 0.8,
+    "environmental_motion": "drifting haze, dust/pollen motes, swaying foreground elements",
+    "particles": true,
+    "entry_stagger_s": 0.14
+  },
+  "composition": {
+    "layer_style": "layered 2.5D with CSS 3D transforms and inline SVG",
+    "min_layers_for_depth": 3,
+    "safe_margin_pct": 10,
+    "grain_opacity": 0.09
+  },
+  "asset_policy": {
+    "use_supplied_images": true,
+    "stylize_authentic_photographs": false,
+    "reuse_consistent_character_assets": true,
+    "single_photo_full_body_animation": "not supported; use posed/layered cutouts and camera/parallax motion instead"
+  },
+  "sound": {
+    "bed": "low atmospheric drone or ambient bed",
+    "sfx": "soft impacts, air movement, subtle whooshes on transitions"
+  },
+  "principles": [
+    "Realistic proportions and depth cues through scale, overlap, haze and parallax",
+    "One motivated camera move per beat; never animate every layer at the same speed",
+    "Keep copy inside title-safe margins and grade consistently across scenes"
+  ],
+  "boundaries": [
+    "This is 2.5D/camera-simulated 3D, not a polygon 3D or physics engine",
+    "Explain any impossible physical movement and propose the closest layered alternative"
+  ]
+}

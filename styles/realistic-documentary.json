@@ -1,0 +1,69 @@
+{
+  "id": "realistic-documentary",
+  "name": "Realistic Documentary",
+  "default": false,
+  "summary": "Authentic photographs and archival imagery with restrained documentary camera moves, maps, timelines and historical visualizations.",
+  "palette": {
+    "background": "#0b0a08",
+    "foreground": "#f5efe6",
+    "accent": "#d6a45a",
+    "secondary": "#8a4b2a",
+    "shadow": "#000000",
+    "scrim": "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.10) 28%, rgba(0,0,0,0.18) 45%, rgba(0,0,0,0.80) 100%)"
+  },
+  "typography": {
+    "heading_family": "Anek Devanagari, Mukta, Georgia, serif",
+    "body_family": "Mukta, Georgia, serif",
+    "heading_weight": 700,
+    "body_weight": 500
+  },
+  "lighting": {
+    "key": "natural, source-accurate; preserve original photograph exposure",
+    "fill": "neutral, minimal",
+    "rim": "none",
+    "color_grade": "natural colors; only subtle exposure balancing and legibility scrims",
+    "shadows": "authentic shadows from source images only"
+  },
+  "camera": {
+    "default_movement": "subtle Ken Burns zoom or slow pan",
+    "movement_options": ["slow-zoom", "slow-pan", "hold", "map-trace", "timeline-sweep"],
+    "parallax_layers": 2,
+    "depth_of_field": "none (do not fabricate bokeh over archival evidence)",
+    "max_rotation_deg": 1,
+    "perspective": "flat / orthographic"
+  },
+  "motion": {
+    "ease": "sine.inOut / power1.inOut",
+    "transition_default": "clean cut or short cross-dissolve",
+    "transition_duration_s": 0.45,
+    "environmental_motion": "minimal; animated SVG maps, timelines and callouts only",
+    "particles": false,
+    "entry_stagger_s": 0.2
+  },
+  "composition": {
+    "layer_style": "full-bleed archival image with documentary scrim, captions and vector annotations",
+    "min_layers_for_depth": 2,
+    "safe_margin_pct": 7,
+    "grain_opacity": 0.03
+  },
+  "asset_policy": {
+    "use_supplied_images": true,
+    "stylize_authentic_photographs": false,
+    "reuse_consistent_character_assets": true,
+    "record_source_license_and_attribution": true,
+    "single_photo_full_body_animation": "not supported; use Ken Burns, crops, and annotated stills"
+  },
+  "sound": {
+    "bed": "quiet room tone or period-appropriate ambient bed, ducked under narration",
+    "sfx": "restrained paper/map/pencil accents only"
+  },
+  "principles": [
+    "Never artificially stylize, recolor or distort authentic historical photographs",
+    "Show source attributions and historical uncertainty honestly",
+    "Animate information (maps, timelines, labels) more than the photograph itself"
+  ],
+  "boundaries": [
+    "No fabricated motion inside a historical photograph",
+    "No synthetic 3D reconstruction presented as archival evidence"
+  ]
+}

@@ -1,0 +1,168 @@
+<template>
+  <style>
+    @import url("assets/fonts/fonts.css");
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #050302;
+      color: #fbf0de;
+      font-family: "Mukta", sans-serif;
+    }
+    .stage-3d {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      perspective: 1400px;
+      transform-style: preserve-3d;
+    }
+    .bench-layer {
+      position: absolute;
+      inset: -6%;
+      width: 112%;
+      height: 112%;
+    }
+    .bench-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .craft-words {
+      position: absolute;
+      left: 120px;
+      bottom: 220px;
+      display: flex;
+      gap: 44px;
+    }
+    .craft-word {
+      font-family: "Anek Devanagari", "Mukta", sans-serif;
+      font-size: 54px;
+      font-weight: 700;
+      color: #fbf0de;
+      border-bottom: 3px solid #e7c793;
+      padding-bottom: 6px;
+      opacity: 0;
+    }
+    .blackout {
+      position: absolute;
+      inset: 0;
+      background: #050302;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .golden-burst {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(251, 240, 222, 0.55) 0%, rgba(231, 199, 147, 0.25) 35%, rgba(5, 3, 2, 0) 70%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .hero-damphu {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: 820px;
+      height: 820px;
+      margin-left: -410px;
+      margin-top: -410px;
+      opacity: 0;
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, black 36%, transparent 66%);
+      mask-image: radial-gradient(circle at 50% 50%, black 36%, transparent 66%);
+    }
+    .hero-damphu img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .impact-svg {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: 1000px;
+      height: 1000px;
+      margin-left: -500px;
+      margin-top: -500px;
+      pointer-events: none;
+    }
+    .scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 50% 46%, rgba(0, 0, 0, 0) 44%, rgba(4, 2, 1, 0.35) 76%, rgba(2, 1, 0, 0.78) 100%);
+    }
+    .grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: url("assets/textures/grain.png") repeat;
+      opacity: 0.09;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s4" data-width="1920" data-height="1080">
+    <div class="stage-3d" id="s4-stage">
+      <div class="bench-layer" id="s4-bench">
+        <img src="assets/objects/obj_02_damphu_crafting_workbench.png" alt="Damphu crafting workbench" />
+      </div>
+
+      <div class="craft-words">
+        <div class="craft-word" id="s4-w1">काठ</div>
+        <div class="craft-word" id="s4-w2">छाला</div>
+        <div class="craft-word" id="s4-w3">मानिसका हातहरू</div>
+      </div>
+
+      <div class="blackout" id="s4-black"></div>
+      <div class="golden-burst" id="s4-burst"></div>
+
+      <svg class="impact-svg" viewBox="0 0 1000 1000">
+        <circle id="s4-ring" cx="500" cy="500" r="180" fill="none" stroke="#e7c793" stroke-width="4" opacity="0" />
+      </svg>
+
+      <div class="hero-damphu" id="s4-hero">
+        <img src="assets/objects/obj_01_damphu_hero_3d.png" alt="Finished Damphu in golden sunlight" />
+      </div>
+
+      <div class="scrim"></div>
+      <div class="grain"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      gsap.set("#s4-stage", { opacity: 0 });
+      gsap.set("#s4-bench", { scale: 1.08, x: 40, y: 20 });
+      gsap.set(["#s4-w1", "#s4-w2", "#s4-w3"], { y: 24, opacity: 0 });
+      gsap.set("#s4-hero", { scale: 0.85, opacity: 0 });
+
+      const tl = gsap.timeline({ paused: true });
+
+      tl.to("#s4-stage", { opacity: 1, duration: 0.8, ease: "power2.out" }, 0);
+      tl.to("#s4-bench", { scale: 1.18, x: -45, y: -15, duration: 8.2, ease: "sine.inOut" }, 0.2);
+
+      // Sequential beats: काठ... छाला... र मानिसका हातहरू
+      tl.to("#s4-w1", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 0.8);
+      tl.to("#s4-w2", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 2.3);
+      tl.to("#s4-w3", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 3.8);
+
+      // 1-second silence & blackout before the Damphu strike
+      tl.to("#s4-black", { opacity: 0.95, duration: 0.5, ease: "power2.in" }, 8.0);
+      tl.to(["#s4-w1", "#s4-w2", "#s4-w3"], { opacity: 0, duration: 0.4 }, 8.0);
+
+      // Powerful Damphu strike & golden hero reveal
+      tl.to("#s4-burst", { opacity: 1, duration: 0.35, ease: "power2.out" }, 9.4);
+      tl.to("#s4-hero", { opacity: 1, scale: 1.05, duration: 0.65, ease: "power3.out" }, 9.4);
+      tl.to("#s4-ring", { attr: { r: 470 }, opacity: 0.85, duration: 1.0, ease: "power2.out" }, 9.4);
+      tl.to("#s4-ring", { opacity: 0, duration: 0.7, ease: "sine.in" }, 10.1);
+      tl.to("#s4-hero", { scale: 1.1, duration: 3.6, ease: "sine.inOut" }, 10.05);
+
+      tl.to("#s4-stage", { opacity: 0, duration: 0.7, ease: "power2.in" }, 13.3);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s4"] = tl;
+    })();
+  </script>
+</template>

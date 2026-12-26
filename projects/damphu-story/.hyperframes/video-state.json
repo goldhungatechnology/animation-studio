@@ -1,0 +1,894 @@
+{
+  "version": 1,
+  "historyId": "c020b1c0-eac6-4a31-997f-d27d26b98d87",
+  "currentRevision": "00d845a2-6470-43b6-a9ed-889f69f99250",
+  "pendingChanges": false,
+  "files": {
+    "assets/backgrounds/bg_01_himalayan_fog_village.png": {
+      "hash": "bd19c9816088adff7dc48b81dce0f3154b7b6692ca413f5297dabfc312d0b7c0",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/bd/bd19c9816088adff7dc48b81dce0f3154b7b6692ca413f5297dabfc312d0b7c0"
+    },
+    "assets/characters/char_01_pengdorje_ancestor.png": {
+      "hash": "16934b8c21a6ea269e3fc1b2d3d3196dd7d289a0764e3cade57b42ab8c36fedd",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/16/16934b8c21a6ea269e3fc1b2d3d3196dd7d289a0764e3cade57b42ab8c36fedd"
+    },
+    "assets/characters/char_02_tamang_elder_musician.png": {
+      "hash": "29433e7a8c7f5adb845b4d0e1ec8637562aeebf63ac4a5c9ff116bd014b5a199",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/29/29433e7a8c7f5adb845b4d0e1ec8637562aeebf63ac4a5c9ff116bd014b5a199"
+    },
+    "assets/characters/char_03_tamang_woman_performer.png": {
+      "hash": "5ac92a0ec02681bc6f400bc74126fda6ba8c5910dd903ca559e52c0991f8808e",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/5a/5ac92a0ec02681bc6f400bc74126fda6ba8c5910dd903ca559e52c0991f8808e"
+    },
+    "assets/environments/env_01_traditional_tamang_house_interior.png": {
+      "hash": "716eaf9a963cc60e1b4c745ac872841e1047c69ae0117ee50c4d86d186f87f9d",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/71/716eaf9a963cc60e1b4c745ac872841e1047c69ae0117ee50c4d86d186f87f9d"
+    },
+    "assets/environments/env_03_tamang_village_courtyard.png": {
+      "hash": "8d57a1e6b64873225145bae4c1112c4965745ac143f72c96589ad94d1db265e2",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/8d/8d57a1e6b64873225145bae4c1112c4965745ac143f72c96589ad94d1db265e2"
+    },
+    "assets/fonts/anek-devanagari-600.ttf": {
+      "hash": "7b5675692cc51d7ccb55fffb7d9fcf034d75a8017579c56ee0318c4e45e3863b",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/7b/7b5675692cc51d7ccb55fffb7d9fcf034d75a8017579c56ee0318c4e45e3863b"
+    },
+    "assets/fonts/anek-devanagari-700.ttf": {
+      "hash": "03142d221d12bdc92b8cb4675287e142af0d654b3e2b7612a214cad68bac1d41",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/03/03142d221d12bdc92b8cb4675287e142af0d654b3e2b7612a214cad68bac1d41"
+    },
+    "assets/fonts/anek-devanagari-800.ttf": {
+      "hash": "8fbceed1793f7577fad1ece68692ffcc0b47e01343023c0c12dbf2bd5b7f44fe",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/8f/8fbceed1793f7577fad1ece68692ffcc0b47e01343023c0c12dbf2bd5b7f44fe"
+    },
+    "assets/fonts/fonts.css": {
+      "hash": "cf1a021583761999960f558f5e1b66137a57db539de2d2d861e40e7d72872936",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/cf/cf1a021583761999960f558f5e1b66137a57db539de2d2d861e40e7d72872936"
+    },
+    "assets/fonts/mukta-400.ttf": {
+      "hash": "0f15e7baff0baf25b4ed6185ac42dd80b38c28e85052e79ac62ed3b9ac7157a9",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/0f/0f15e7baff0baf25b4ed6185ac42dd80b38c28e85052e79ac62ed3b9ac7157a9"
+    },
+    "assets/fonts/mukta-500.ttf": {
+      "hash": "12af38091aad8dea57f83373030345bb9315368a52b26b2fab6da450dc1de577",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/12/12af38091aad8dea57f83373030345bb9315368a52b26b2fab6da450dc1de577"
+    },
+    "assets/fonts/mukta-600.ttf": {
+      "hash": "c10c77f49b3a52cd344f52e975349e5ab9061a28e1185793b83998e27ee218cd",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/c1/c10c77f49b3a52cd344f52e975349e5ab9061a28e1185793b83998e27ee218cd"
+    },
+    "assets/fonts/mukta-700.ttf": {
+      "hash": "90f501c283fa657fa2d25c9f164b56989c2b7e7dd84ab1c2c532db0cf1d4d1d9",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/90/90f501c283fa657fa2d25c9f164b56989c2b7e7dd84ab1c2c532db0cf1d4d1d9"
+    },
+    "assets/objects/obj_01_damphu_hero_3d.png": {
+      "hash": "a15b7508ce506cb8b3bc44dc5ec81fb53987836f84063e050e8662c04e199d59",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/a1/a15b7508ce506cb8b3bc44dc5ec81fb53987836f84063e050e8662c04e199d59"
+    },
+    "assets/objects/obj_02_damphu_crafting_workbench.png": {
+      "hash": "0d68dedf164765294b555a6efd6600f89cb89d645d9b149be8c456902e045e75",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/0d/0d68dedf164765294b555a6efd6600f89cb89d645d9b149be8c456902e045e75"
+    },
+    "assets/textures/grain.png": {
+      "hash": "f225f8f09d8d63693d811d40eca574be4579878d83457291c10d92d4df98abc3",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/f2/f225f8f09d8d63693d811d40eca574be4579878d83457291c10d92d4df98abc3"
+    },
+    "assets/vendor/MotionPathPlugin.min.js": {
+      "hash": "ace44a07c6c179f5347d9b46a152d468e4c9f272ee0d68bf0354e00d60000693",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/ac/ace44a07c6c179f5347d9b46a152d468e4c9f272ee0d68bf0354e00d60000693"
+    },
+    "assets/vendor/gsap.min.js": {
+      "hash": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/92/92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
+    },
+    "audio/s1.mp3": {
+      "hash": "d732c91b7b0e3594be1f477b89b22bdb1d7efc1e3f36fceb3cf1959528a96c25",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/d7/d732c91b7b0e3594be1f477b89b22bdb1d7efc1e3f36fceb3cf1959528a96c25"
+    },
+    "audio/s2.mp3": {
+      "hash": "f10727f8b0470a8dbc72cd893e8d3b1ce2d2aa328c2aaf94ce01cc568d1bb574",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/f1/f10727f8b0470a8dbc72cd893e8d3b1ce2d2aa328c2aaf94ce01cc568d1bb574"
+    },
+    "audio/s3.mp3": {
+      "hash": "2255a90da6605090ca2c25233f1f5072a7cf3249864f220c0d76d2c4b97c4a6d",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/22/2255a90da6605090ca2c25233f1f5072a7cf3249864f220c0d76d2c4b97c4a6d"
+    },
+    "audio/s4.mp3": {
+      "hash": "51093f7a7d2fb105fb1c1de054b183c7c1c045aac8fe6800d40a4c363717b891",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/51/51093f7a7d2fb105fb1c1de054b183c7c1c045aac8fe6800d40a4c363717b891"
+    },
+    "audio/s5.mp3": {
+      "hash": "50d7c6354075192602c4485ab9d217cae1d1ae1bd3a359c87626bace1690013e",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/50/50d7c6354075192602c4485ab9d217cae1d1ae1bd3a359c87626bace1690013e"
+    },
+    "audio/s6.mp3": {
+      "hash": "5acda38ac1ff7c1e544964857f0b7b8ea89f790d05ca2f56e1fa09830d7a0c6b",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/5a/5acda38ac1ff7c1e544964857f0b7b8ea89f790d05ca2f56e1fa09830d7a0c6b"
+    },
+    "hyperframes.json": {
+      "hash": "c7cbdbec422ab2d0828674fdef915a1b72c743efc491cec2d7a25beca0bd70f1",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/c7/c7cbdbec422ab2d0828674fdef915a1b72c743efc491cec2d7a25beca0bd70f1"
+    },
+    "index.html": {
+      "hash": "f7952e7cdfb4d9fb31e41f5e177cb029e9e7a4370828d6f77ee25a633d55f378",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/f7/f7952e7cdfb4d9fb31e41f5e177cb029e9e7a4370828d6f77ee25a633d55f378"
+    },
+    "manifest.json": {
+      "hash": "c5a8c328979b264e60cfdf06cbbb3fb2ac61cae588ace01f74eaaf905e397fa4",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/c5/c5a8c328979b264e60cfdf06cbbb3fb2ac61cae588ace01f74eaaf905e397fa4"
+    },
+    "package.json": {
+      "hash": "48c0cdfb04e9ba0ac36d8741a380db4380a6721892e3b46e80fc841784f14304",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/48/48c0cdfb04e9ba0ac36d8741a380db4380a6721892e3b46e80fc841784f14304"
+    },
+    "project.json": {
+      "hash": "d3f5e0bff5d355c13cc9e7570f00ed401342b928c963ea8baec26761d2746a73",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/d3/d3f5e0bff5d355c13cc9e7570f00ed401342b928c963ea8baec26761d2746a73"
+    },
+    "scenes/captions.html": {
+      "hash": "670f6a4fe38340b73db5191fed3999a4c393c499d2b91b5101b3bf0213695be8",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/67/670f6a4fe38340b73db5191fed3999a4c393c499d2b91b5101b3bf0213695be8"
+    },
+    "scenes/s1.html": {
+      "hash": "88602da3e4a95995b31572143040162a7602333ac3eedb8c35393e6273784490",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/88/88602da3e4a95995b31572143040162a7602333ac3eedb8c35393e6273784490"
+    },
+    "scenes/s2.html": {
+      "hash": "9a42008ecba70360efbd7000df12685500784aba348323a6e05ce6901fcc0a52",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/9a/9a42008ecba70360efbd7000df12685500784aba348323a6e05ce6901fcc0a52"
+    },
+    "scenes/s3.html": {
+      "hash": "f1897d30ae758e055b1235bc70c9f92f482a30ca5482853e4360e986fe7a0706",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/f1/f1897d30ae758e055b1235bc70c9f92f482a30ca5482853e4360e986fe7a0706"
+    },
+    "scenes/s4.html": {
+      "hash": "9e797a654a87d495d4d47ce588238b6d94f6699c6fea1631780cc9d7fad891f2",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/9e/9e797a654a87d495d4d47ce588238b6d94f6699c6fea1631780cc9d7fad891f2"
+    },
+    "scenes/s5.html": {
+      "hash": "b0fcbf90cc44fa216f8ebd98362c337f3ed46fc978e50e8255b9fcf09473888f",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/b0/b0fcbf90cc44fa216f8ebd98362c337f3ed46fc978e50e8255b9fcf09473888f"
+    },
+    "scenes/s6.html": {
+      "hash": "38ce71bc8a2d16b7f55906fbf6febe4c01db6eb21cd1971afe7ee6e32d9bfd91",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/38/38ce71bc8a2d16b7f55906fbf6febe4c01db6eb21cd1971afe7ee6e32d9bfd91"
+    },
+    "script/script.txt": {
+      "hash": "ef3752857aa10c03afb73608a992a4ab25ee7deee3baf8b0724fb011ce82f442",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/ef/ef3752857aa10c03afb73608a992a4ab25ee7deee3baf8b0724fb011ce82f442"
+    },
+    "storyboard/analysis.json": {
+      "hash": "d32c5cc40d8ca74af1ea6556794dde7bb8170d965a2f8d3f3ec3f82131df9882",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/d3/d32c5cc40d8ca74af1ea6556794dde7bb8170d965a2f8d3f3ec3f82131df9882"
+    },
+    "storyboard/plan.json": {
+      "hash": "a07f5cc794d4d8048ec711d873e6276d246abb8cdefb4be2f606c9ab6cce6560",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/a0/a07f5cc794d4d8048ec711d873e6276d246abb8cdefb4be2f606c9ab6cce6560"
+    },
+    "subtitles/full.vtt": {
+      "hash": "3b7716b5dd9829f61936b1ad8981f081c364ce2598f228687daf7291c8a1a327",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/3b/3b7716b5dd9829f61936b1ad8981f081c364ce2598f228687daf7291c8a1a327"
+    },
+    "subtitles/s1.vtt": {
+      "hash": "719a2ae3398970117e1d8333721750b0498e0c0b9e405d8b29c6f0b1cb0cabf8",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/71/719a2ae3398970117e1d8333721750b0498e0c0b9e405d8b29c6f0b1cb0cabf8"
+    },
+    "subtitles/s2.vtt": {
+      "hash": "7e6999b016c7987456c7acb6adcf24909db57959e7fcc0f8addbc1d46dea347f",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/7e/7e6999b016c7987456c7acb6adcf24909db57959e7fcc0f8addbc1d46dea347f"
+    },
+    "subtitles/s3.vtt": {
+      "hash": "820f92f682b4a139918caf100d5237fc7483adf9927c8b98da2a72428043e73a",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/82/820f92f682b4a139918caf100d5237fc7483adf9927c8b98da2a72428043e73a"
+    },
+    "subtitles/s4.vtt": {
+      "hash": "e8cc9faa9733ddf15d9e906614f7825eb6c9ecfe2ca042bf4183ba32846d21dc",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/e8/e8cc9faa9733ddf15d9e906614f7825eb6c9ecfe2ca042bf4183ba32846d21dc"
+    },
+    "subtitles/s5.vtt": {
+      "hash": "0b92c1a8ab1a3d5780a81a1c1a959cfe1554510f08f0392ab8f8105578706305",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/0b/0b92c1a8ab1a3d5780a81a1c1a959cfe1554510f08f0392ab8f8105578706305"
+    },
+    "subtitles/s6.vtt": {
+      "hash": "2957b17f9389133d9a3fbdcd6805798aa998a79d44d7328a3af26c2cf01b6a1b",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/29/2957b17f9389133d9a3fbdcd6805798aa998a79d44d7328a3af26c2cf01b6a1b"
+    },
+    "assets/environments/env_02_ancient_himalayan_forest.png": {
+      "hash": "eef0ab1874454787d6768e0e9bb0f9e8b965a968e417241eb25e395c01625bf5",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/ee/eef0ab1874454787d6768e0e9bb0f9e8b965a968e417241eb25e395c01625bf5"
+    },
+    "audio/master_mix.m4a": {
+      "hash": "48931c17322847e1e1f06bb4bc3fb6c86b700d24f2d817164858641defa05ef5",
+      "content": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/48/48931c17322847e1e1f06bb4bc3fb6c86b700d24f2d817164858641defa05ef5"
+    }
+  },
+  "revisions": {
+    "afc3f711-d5a5-499d-bb21-51764e9b6036": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798292538967,
+      "endedAt": 1798292539088,
+      "files": {
+        "assets/fonts/fonts.css": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/cf/cf7ee72c6468db930490addd92cc2856568e67b96ad57224b5d1723275b9adeb",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/cf/cf1a021583761999960f558f5e1b66137a57db539de2d2d861e40e7d72872936"
+        },
+        "index.html": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/04/0415a9500a0d34e9e42b8a610caabb8f8698cd2666a67602a967ed814c4613c2",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/f7/f7952e7cdfb4d9fb31e41f5e177cb029e9e7a4370828d6f77ee25a633d55f378"
+        },
+        "scenes/captions.html": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/25/25361aac0f13247c524ed72720c51dc21b691c931caa986167e7d6e2ce70c0e4",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/dc/dc7bccab576ba6ceafdf3ebc8e1adfc987c1f1b4ddd91068550f4beb6afef6b8"
+        },
+        "scenes/s1.html": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/0f/0ff49f27c4831970cf20fe0e170b0b4ccf55bf7cb01de679ce404161aed87b63",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/af/af42c8df10e4dfa369017b3b5699b220011dd246f093eb51a2f9866fb606c5f0"
+        },
+        "scenes/s2.html": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/7c/7cde7ce362828b70f9fe608b5d6cce637a99aafc1a53153b5952b9c05f7d82f3",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/2d/2d01272b6d00e22db4714b668ce0ea2ba8f9780ae46d15a2fed15975d61708ce"
+        },
+        "scenes/s3.html": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/1a/1a4b859e2116ca2449aecf6b9c7058662146f2e653f49b910dd2270201e88ad1",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/a3/a3cc3f14fa63f3cd83c7b37efde7036d11d9fa3995e71d6403ccec3ef11baeca"
+        },
+        "scenes/s5.html": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/48/48c33e842b1b6824f4553d0243c4b15cf83a9986613abd84bfe5ef357d7c3796",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/89/892c8ae32855cf87625df25f4b43d452102eaae513211e38c1f45af439a8df3d"
+        },
+        "scenes/s6.html": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/fb/fb86b836050d5c392d83df86bd25a5a878cb1c8661db10897cb5bcf06f157024",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/d3/d310bb7ac88154063f7f42684bce80fe45581c15fb9d505d57a7f10ac0486531"
+        }
+      }
+    },
+    "46b708b7-fd53-4d0b-a76e-1d6c25b3745e": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798292595908,
+      "endedAt": 1798292595958,
+      "files": {
+        "scenes/captions.html": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/dc/dc7bccab576ba6ceafdf3ebc8e1adfc987c1f1b4ddd91068550f4beb6afef6b8",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/3a/3adafc546284e894d94ce20f3177016d8587003fead473c89fae695c30638609"
+        },
+        "scenes/s1.html": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/af/af42c8df10e4dfa369017b3b5699b220011dd246f093eb51a2f9866fb606c5f0",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/81/819bd73bb1fd28f2fa8d667a180240e05bf1aef6134ad6c4060bd0eec337f889"
+        },
+        "scenes/s2.html": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/2d/2d01272b6d00e22db4714b668ce0ea2ba8f9780ae46d15a2fed15975d61708ce",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/be/beca076f47977580122831efc3dc4a47ecbf867554e8c3bb2641eba703419152"
+        },
+        "scenes/s3.html": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/a3/a3cc3f14fa63f3cd83c7b37efde7036d11d9fa3995e71d6403ccec3ef11baeca",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/71/71e86b315e879cdd05f3d77fce0f7781abdf7cabd313aa4e0cbb6dedc5e1a237"
+        },
+        "scenes/s4.html": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/29/29d5910b755e6a2f0bff15ea5425849e098b5d77f00e1d7d410bd3964bb4e876",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/7d/7de7c6fe01ac94e08f7646a5fd7607d2470d6f230b843b01786b4d1c07541c72"
+        },
+        "scenes/s5.html": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/89/892c8ae32855cf87625df25f4b43d452102eaae513211e38c1f45af439a8df3d",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/40/40d3820801db675ec269e9b211d7891788fabba7a28c833ac6a21d3d52746710"
+        },
+        "scenes/s6.html": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/d3/d310bb7ac88154063f7f42684bce80fe45581c15fb9d505d57a7f10ac0486531",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/cb/cbea5fe4a7def4026e879d01d133cc243ef4104c17e1a9bd72e903dc6b7ee101"
+        }
+      }
+    },
+    "d593ff51-13ec-4651-bb01-1c6a76a17221": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798292696459,
+      "endedAt": 1798292696495,
+      "files": {
+        "scenes/s1.html": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/81/819bd73bb1fd28f2fa8d667a180240e05bf1aef6134ad6c4060bd0eec337f889",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/0c/0cb36dac37a988b8f6a50451c96f71569d7e73a17f8ffe3374cfaa24eb0ff82a"
+        },
+        "scenes/s2.html": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/be/beca076f47977580122831efc3dc4a47ecbf867554e8c3bb2641eba703419152",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/e8/e84710c7112013028978367d1f852fc2803e97f3b3f644ebdeafc481dc8d507c"
+        },
+        "scenes/s3.html": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/71/71e86b315e879cdd05f3d77fce0f7781abdf7cabd313aa4e0cbb6dedc5e1a237",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/f4/f4ec7e39ce471240b1ce55ade8f7322e797cbde60ce65ad01488129c36bd3043"
+        },
+        "scenes/s4.html": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/7d/7de7c6fe01ac94e08f7646a5fd7607d2470d6f230b843b01786b4d1c07541c72",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/9e/9e797a654a87d495d4d47ce588238b6d94f6699c6fea1631780cc9d7fad891f2"
+        },
+        "scenes/s5.html": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/40/40d3820801db675ec269e9b211d7891788fabba7a28c833ac6a21d3d52746710",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/40/407fa50f3bda273199644ebdd4ddbea5866037e89d25e87f5a65cd224ee146b1"
+        },
+        "scenes/s6.html": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/cb/cbea5fe4a7def4026e879d01d133cc243ef4104c17e1a9bd72e903dc6b7ee101",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/8d/8d0fdad209083bf19dc7598ca74e34bbe63adc2b661256b676be7eab5934d4ac"
+        }
+      }
+    },
+    "85044475-f515-4ace-9af1-a0cafb8bd647": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798292893809,
+      "endedAt": 1798292893819,
+      "files": {
+        "project.json": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/73/7337de624491c0a9a74d6667aa44dd831c396e8cf41ffd857b725c6f1c7d65c3",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/d3/d3f5e0bff5d355c13cc9e7570f00ed401342b928c963ea8baec26761d2746a73"
+        },
+        "scenes/captions.html": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/3a/3adafc546284e894d94ce20f3177016d8587003fead473c89fae695c30638609",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/67/670f6a4fe38340b73db5191fed3999a4c393c499d2b91b5101b3bf0213695be8"
+        }
+      }
+    },
+    "65783999-3fd2-4065-9129-f176d5791089": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798293055643,
+      "endedAt": 1798293059472,
+      "files": {
+        "scenes/s1.html": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/0c/0cb36dac37a988b8f6a50451c96f71569d7e73a17f8ffe3374cfaa24eb0ff82a",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/88/88602da3e4a95995b31572143040162a7602333ac3eedb8c35393e6273784490"
+        },
+        "scenes/s2.html": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/e8/e84710c7112013028978367d1f852fc2803e97f3b3f644ebdeafc481dc8d507c",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/9a/9a42008ecba70360efbd7000df12685500784aba348323a6e05ce6901fcc0a52"
+        },
+        "scenes/s3.html": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/f4/f4ec7e39ce471240b1ce55ade8f7322e797cbde60ce65ad01488129c36bd3043",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/f1/f1897d30ae758e055b1235bc70c9f92f482a30ca5482853e4360e986fe7a0706"
+        },
+        "scenes/s5.html": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/40/407fa50f3bda273199644ebdd4ddbea5866037e89d25e87f5a65cd224ee146b1",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/b0/b0fcbf90cc44fa216f8ebd98362c337f3ed46fc978e50e8255b9fcf09473888f"
+        },
+        "scenes/s6.html": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/8d/8d0fdad209083bf19dc7598ca74e34bbe63adc2b661256b676be7eab5934d4ac",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/38/38ce71bc8a2d16b7f55906fbf6febe4c01db6eb21cd1971afe7ee6e32d9bfd91"
+        }
+      }
+    },
+    "7e91241b-a67b-4c89-8a77-e6ae992b1e13": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798293207798,
+      "endedAt": 1798293210091,
+      "files": {
+        "audio/master_mix.m4a": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/ed/edbc2536f67aee05f8197162ce5a13302cfdbab511bed5f1b4159c9d8e59f2f8",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/84/8436f03fc79db89fda4d1b4a40b58d615744c24fc6691cb70171a12672c9e6c6"
+        }
+      }
+    },
+    "00d845a2-6470-43b6-a9ed-889f69f99250": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798293227158,
+      "endedAt": 1798293242912,
+      "files": {
+        "audio/master_mix.m4a": {
+          "before": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/84/8436f03fc79db89fda4d1b4a40b58d615744c24fc6691cb70171a12672c9e6c6",
+          "after": "/home/aryan/.cache/hyperframes/history/c020b1c0-eac6-4a31-997f-d27d26b98d87/blobs/48/48931c17322847e1e1f06bb4bc3fb6c86b700d24f2d817164858641defa05ef5"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "65783999-3fd2-4065-9129-f176d5791089",
+      "id": "6e1cba2e-961b-4e9d-a59b-fe03163711ac"
+    },
+    "revisions": {
+      "afc3f711-d5a5-499d-bb21-51764e9b6036": [
+        {
+          "id": "2fee7b92-80cf-4fe1-8931-9a5c4e93962a",
+          "scope": "project",
+          "report": "/home/aryan/workspace/goldhunga-technology/animation-studio/projects/damphu-story/.hyperframes/artifacts/checks/2fee7b92-80cf-4fe1-8931-9a5c4e93962a.json",
+          "metadata": {
+            "ok": false,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "faces": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1798292567331,
+          "contentHash": "36a390381d213bb09c54b5de1dad4b04a1cb98c7a4686d2fc31d53a3e159dcd1",
+          "revision": "afc3f711-d5a5-499d-bb21-51764e9b6036",
+          "inputFingerprint": "8b40e18d44c6a8420338b62722bd07f44b3eb22ea5e2032da988ecd13da0cfe9",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "46b708b7-fd53-4d0b-a76e-1d6c25b3745e": [
+        {
+          "id": "3e0fc93b-161a-4ff7-9849-f18174c0df12",
+          "scope": "project",
+          "report": "/home/aryan/workspace/goldhunga-technology/animation-studio/projects/damphu-story/.hyperframes/artifacts/checks/3e0fc93b-161a-4ff7-9849-f18174c0df12.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "faces": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1798292629546,
+          "contentHash": "10882e1733fda887c8781472df99a16bad08b381f50cf6d9bc2704a862be7233",
+          "revision": "46b708b7-fd53-4d0b-a76e-1d6c25b3745e",
+          "inputFingerprint": "cd5bd16744b8f5e800d45ebdd29495afc044d10bea35a4418886a0a2fdcfd873",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "d593ff51-13ec-4651-bb01-1c6a76a17221": [
+        {
+          "id": "2da4b362-2245-4159-919d-5c8b0fac8004",
+          "scope": "project",
+          "report": "/home/aryan/workspace/goldhunga-technology/animation-studio/projects/damphu-story/.hyperframes/artifacts/checks/2da4b362-2245-4159-919d-5c8b0fac8004.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "faces": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1798292731058,
+          "contentHash": "10882e1733fda887c8781472df99a16bad08b381f50cf6d9bc2704a862be7233",
+          "revision": "d593ff51-13ec-4651-bb01-1c6a76a17221",
+          "inputFingerprint": "1b32c35c28d3cb415c74542fa99b69d8909165272b0f28388f80856ecdf0cd80",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "65783999-3fd2-4065-9129-f176d5791089": [
+        {
+          "id": "6e1cba2e-961b-4e9d-a59b-fe03163711ac",
+          "scope": "project",
+          "report": "/home/aryan/workspace/goldhunga-technology/animation-studio/projects/damphu-story/.hyperframes/artifacts/checks/6e1cba2e-961b-4e9d-a59b-fe03163711ac.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "faces": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1798293116909,
+          "contentHash": "7a5c5a4d6e889413fa83047852b7c944e58785208304bb3ff92cdd1f29c2bede",
+          "revision": "65783999-3fd2-4065-9129-f176d5791089",
+          "inputFingerprint": "f354b6ea595a1f00a42ce3c1524ff410abf7f2dbae0f2615812b9a3a98f37530",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "cc324b45-ed5c-48a6-8505-08c7da87dd46",
+        "scope": "project",
+        "report": "/home/aryan/workspace/goldhunga-technology/animation-studio/projects/damphu-story/.hyperframes/artifacts/checks/cc324b45-ed5c-48a6-8505-08c7da87dd46.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "faces": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1798292502584,
+        "contentHash": "1f49738cce513efd9a7cf1cf6895bdc996089154fb6b4ee970a2138f06bf00be",
+        "revision": null,
+        "inputFingerprint": "f6401ecc73790fcba8e2ebb3efe31ae111e93ea426645df66e79b4ac3dfe7fcb",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": "d593ff51-13ec-4651-bb01-1c6a76a17221",
+      "id": "641e5af8-a4f7-4242-b85e-a7e295927d31-6"
+    },
+    "revisions": {
+      "46b708b7-fd53-4d0b-a76e-1d6c25b3745e": [
+        {
+          "scope": "full",
+          "id": "0aa54089-b60d-487f-bfd6-f8529a5c9b82-0",
+          "image": "/home/aryan/workspace/goldhunga-technology/animation-studio/projects/damphu-story/.hyperframes/artifacts/snapshots/51d243e0-7145-4f0d-8e1a-187db37f82b7/frame-00-at-3s.png",
+          "time": 3,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798292648628,
+          "contentHash": "84098bcbe6009963f2681c6d692a4587e31477c3a3cb58a8f226bb17c28fa60c",
+          "revision": "46b708b7-fd53-4d0b-a76e-1d6c25b3745e",
+          "inputFingerprint": "cd5bd16744b8f5e800d45ebdd29495afc044d10bea35a4418886a0a2fdcfd873",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0aa54089-b60d-487f-bfd6-f8529a5c9b82-1",
+          "image": "/home/aryan/workspace/goldhunga-technology/animation-studio/projects/damphu-story/.hyperframes/artifacts/snapshots/51d243e0-7145-4f0d-8e1a-187db37f82b7/frame-01-at-22s.png",
+          "time": 22,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798292648628,
+          "contentHash": "6a60a26ddf47837f7857fb0fac2f6e1d8aee3b90abb701cb4c96674e22737392",
+          "revision": "46b708b7-fd53-4d0b-a76e-1d6c25b3745e",
+          "inputFingerprint": "cd5bd16744b8f5e800d45ebdd29495afc044d10bea35a4418886a0a2fdcfd873",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0aa54089-b60d-487f-bfd6-f8529a5c9b82-2",
+          "image": "/home/aryan/workspace/goldhunga-technology/animation-studio/projects/damphu-story/.hyperframes/artifacts/snapshots/51d243e0-7145-4f0d-8e1a-187db37f82b7/frame-02-at-48s.png",
+          "time": 48,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798292648629,
+          "contentHash": "0b8040d4ea68a2f4cb74173a319529902eae3f355bd454481f649a6f81780e9c",
+          "revision": "46b708b7-fd53-4d0b-a76e-1d6c25b3745e",
+          "inputFingerprint": "cd5bd16744b8f5e800d45ebdd29495afc044d10bea35a4418886a0a2fdcfd873",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0aa54089-b60d-487f-bfd6-f8529a5c9b82-3",
+          "image": "/home/aryan/workspace/goldhunga-technology/animation-studio/projects/damphu-story/.hyperframes/artifacts/snapshots/51d243e0-7145-4f0d-8e1a-187db37f82b7/frame-03-at-74s.png",
+          "time": 74,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798292648629,
+          "contentHash": "4029b779b58d38d7ec9d6bd04b4e3a2e3c3a31e4584a5362f8d0cc78761ce302",
+          "revision": "46b708b7-fd53-4d0b-a76e-1d6c25b3745e",
+          "inputFingerprint": "cd5bd16744b8f5e800d45ebdd29495afc044d10bea35a4418886a0a2fdcfd873",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0aa54089-b60d-487f-bfd6-f8529a5c9b82-4",
+          "image": "/home/aryan/workspace/goldhunga-technology/animation-studio/projects/damphu-story/.hyperframes/artifacts/snapshots/51d243e0-7145-4f0d-8e1a-187db37f82b7/frame-04-at-90s.png",
+          "time": 90,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798292648629,
+          "contentHash": "d209fa5a375186aa4ceb3ccced1600c395113013b6b33151b0f8a7e8de5de8bb",
+          "revision": "46b708b7-fd53-4d0b-a76e-1d6c25b3745e",
+          "inputFingerprint": "cd5bd16744b8f5e800d45ebdd29495afc044d10bea35a4418886a0a2fdcfd873",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0aa54089-b60d-487f-bfd6-f8529a5c9b82-5",
+          "image": "/home/aryan/workspace/goldhunga-technology/animation-studio/projects/damphu-story/.hyperframes/artifacts/snapshots/51d243e0-7145-4f0d-8e1a-187db37f82b7/frame-05-at-120s.png",
+          "time": 120,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798292648630,
+          "contentHash": "44e273ba9c4b4dfba30ed474d633b6e2d155a20148df62fd3722b4f57c4cd64b",
+          "revision": "46b708b7-fd53-4d0b-a76e-1d6c25b3745e",
+          "inputFingerprint": "cd5bd16744b8f5e800d45ebdd29495afc044d10bea35a4418886a0a2fdcfd873",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0aa54089-b60d-487f-bfd6-f8529a5c9b82-6",
+          "image": "/home/aryan/workspace/goldhunga-technology/animation-studio/projects/damphu-story/.hyperframes/artifacts/snapshots/51d243e0-7145-4f0d-8e1a-187db37f82b7/frame-06-at-126.25s.png",
+          "time": 126.25,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798292648631,
+          "contentHash": "04366f03cefcbe5ee732983d5f3dabd01fb97d3f45e6ba76757a3705ef3b3d85",
+          "revision": "46b708b7-fd53-4d0b-a76e-1d6c25b3745e",
+          "inputFingerprint": "cd5bd16744b8f5e800d45ebdd29495afc044d10bea35a4418886a0a2fdcfd873",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "d593ff51-13ec-4651-bb01-1c6a76a17221": [
+        {
+          "scope": "full",
+          "id": "641e5af8-a4f7-4242-b85e-a7e295927d31-0",
+          "image": "/home/aryan/workspace/goldhunga-technology/animation-studio/projects/damphu-story/.hyperframes/artifacts/snapshots/bb70d607-e373-4781-9ef9-3ca6eae4eb64/frame-00-at-3s.png",
+          "time": 3,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798292749870,
+          "contentHash": "84098bcbe6009963f2681c6d692a4587e31477c3a3cb58a8f226bb17c28fa60c",
+          "revision": "d593ff51-13ec-4651-bb01-1c6a76a17221",
+          "inputFingerprint": "1b32c35c28d3cb415c74542fa99b69d8909165272b0f28388f80856ecdf0cd80",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "641e5af8-a4f7-4242-b85e-a7e295927d31-1",
+          "image": "/home/aryan/workspace/goldhunga-technology/animation-studio/projects/damphu-story/.hyperframes/artifacts/snapshots/bb70d607-e373-4781-9ef9-3ca6eae4eb64/frame-01-at-22s.png",
+          "time": 22,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798292749871,
+          "contentHash": "453ded12ee2d33ee4bc04d11e786fce18e767bbd39750d570cd5a94a7839e404",
+          "revision": "d593ff51-13ec-4651-bb01-1c6a76a17221",
+          "inputFingerprint": "1b32c35c28d3cb415c74542fa99b69d8909165272b0f28388f80856ecdf0cd80",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "641e5af8-a4f7-4242-b85e-a7e295927d31-2",
+          "image": "/home/aryan/workspace/goldhunga-technology/animation-studio/projects/damphu-story/.hyperframes/artifacts/snapshots/bb70d607-e373-4781-9ef9-3ca6eae4eb64/frame-02-at-52s.png",
+          "time": 52,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798292749872,
+          "contentHash": "a2dc85c1881e459d1c54655212de4641e6ca6683739c214eace75456d70c76a2",
+          "revision": "d593ff51-13ec-4651-bb01-1c6a76a17221",
+          "inputFingerprint": "1b32c35c28d3cb415c74542fa99b69d8909165272b0f28388f80856ecdf0cd80",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "641e5af8-a4f7-4242-b85e-a7e295927d31-3",
+          "image": "/home/aryan/workspace/goldhunga-technology/animation-studio/projects/damphu-story/.hyperframes/artifacts/snapshots/bb70d607-e373-4781-9ef9-3ca6eae4eb64/frame-03-at-74s.png",
+          "time": 74,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798292749873,
+          "contentHash": "2cbcb01caca7d9dbeb4002c59034d96c3f6c0c1b8bf3d1b7aa9d2c8d554446a7",
+          "revision": "d593ff51-13ec-4651-bb01-1c6a76a17221",
+          "inputFingerprint": "1b32c35c28d3cb415c74542fa99b69d8909165272b0f28388f80856ecdf0cd80",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "641e5af8-a4f7-4242-b85e-a7e295927d31-4",
+          "image": "/home/aryan/workspace/goldhunga-technology/animation-studio/projects/damphu-story/.hyperframes/artifacts/snapshots/bb70d607-e373-4781-9ef9-3ca6eae4eb64/frame-04-at-90s.png",
+          "time": 90,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798292749874,
+          "contentHash": "31b0ba9b907c56caf12623a95690b1feb5126e076d8705b75d2177d446c20bdc",
+          "revision": "d593ff51-13ec-4651-bb01-1c6a76a17221",
+          "inputFingerprint": "1b32c35c28d3cb415c74542fa99b69d8909165272b0f28388f80856ecdf0cd80",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "641e5af8-a4f7-4242-b85e-a7e295927d31-5",
+          "image": "/home/aryan/workspace/goldhunga-technology/animation-studio/projects/damphu-story/.hyperframes/artifacts/snapshots/bb70d607-e373-4781-9ef9-3ca6eae4eb64/frame-05-at-120s.png",
+          "time": 120,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798292749875,
+          "contentHash": "04a37180b38b22adde108559d4a0b6cb38e6d533a0283fc2bd879d0efc23ef47",
+          "revision": "d593ff51-13ec-4651-bb01-1c6a76a17221",
+          "inputFingerprint": "1b32c35c28d3cb415c74542fa99b69d8909165272b0f28388f80856ecdf0cd80",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "641e5af8-a4f7-4242-b85e-a7e295927d31-6",
+          "image": "/home/aryan/workspace/goldhunga-technology/animation-studio/projects/damphu-story/.hyperframes/artifacts/snapshots/bb70d607-e373-4781-9ef9-3ca6eae4eb64/frame-06-at-126.25s.png",
+          "time": 126.25,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798292749876,
+          "contentHash": "762e62f6b26ca92dbd82a3f4e07fde33aef80ad844000cdab6bfe65fd50b0786",
+          "revision": "d593ff51-13ec-4651-bb01-1c6a76a17221",
+          "inputFingerprint": "1b32c35c28d3cb415c74542fa99b69d8909165272b0f28388f80856ecdf0cd80",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": []
+  }
+}

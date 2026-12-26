@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "name": "animation-studio",
+  "description": "Agent-agnostic, free-first production studio for animated narrated videos",
+  "default_style": "cinematic-3d",
+  "style_options": [
+    { "id": "cinematic-3d", "summary": "Cinematic lighting, atmospheric depth, dramatic camera movement and rich color grading using layered 2.5D/CSS-3D/SVG compositions." },
+    { "id": "zelva-studio", "summary": "Hand-drawn illustrated 2D animation with controlled ink outlines, flat cel shading and 3D spatial camera movement (2.5D); activated by the zelva-studio skill.", "skill": "zelva-studio", "activation_phrase": "Create a video with Zelva Studio" },
+    { "id": "realistic-documentary", "summary": "Authentic photographs and archival imagery with restrained documentary camera moves, maps, timelines and historical visualizations." },
+    { "id": "stylized-3d", "summary": "Expressive characters and environments, strong silhouettes, attractive colors and a consistent illustrated 3D-looking identity." },
+    { "id": "isometric-3d", "summary": "Isometric perspective for miniature cities, buildings, roads, landscapes and animated geographical visualizations." }
+  ],
+  "styles_dir": "styles",
+  "projects_dir": "projects",
+  "asset_sourcing": {
+    "ask_before_production": true,
+    "question": "Will you provide the visual assets manually, or should AI agents create them using an available free/local generator?",
+    "options": ["manual", "ai-generated", "mixed"],
+    "no_paid_api_required": true
+  },
+  "defaults": {
+    "aspect_ratio": "16:9",
+    "resolutions": {
+      "16:9": { "width": 1920, "height": 1080 },
+      "9:16": { "width": 1080, "height": 1920 },
+      "4:5": { "width": 1080, "height": 1350 },
+      "1:1": { "width": 1080, "height": 1080 }
+    },
+    "fps": 30,
+    "language": "en",
+    "voice": "en-US-AndrewNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "subtitles": true
+  },
+  "tooling": {
+    "hyperframes_cli": "hyperframes@0.10.70",
+    "hyperframes_bin": "hyperframes",
+    "ffmpeg_bin": "ffmpeg",
+    "ffprobe_bin": "ffprobe",
+    "edge_tts_python": "../nepali-documentary/.venv/bin/python",
+    "seed_assets": [
+      { "src": "../animation-deepseek/assets/vendor/gsap.min.js", "dst": "assets/vendor/gsap.min.js" },
+      { "src": "../animation-deepseek/assets/vendor/MotionPathPlugin.min.js", "dst": "assets/vendor/MotionPathPlugin.min.js" },
+      { "src": "../animation-deepseek/assets/textures/grain.png", "dst": "assets/textures/grain.png" }
+    ],
+    "seed_fonts_dir": "../nepali-documentary/assets/fonts"
+  },
+  "preview_gate": {
+    "ask_after_production": true,
+    "question": "Scenes, narration and subtitles are built. Do you want to preview before export? [preview / revise a scene / skip to export]",
+    "commands": [
+      "python3 tools/studio.py preflight <slug>",
+      "python3 tools/studio.py fingerprint <slug>",
+      "cd projects/<slug> && hyperframes check --json",
+      "cd projects/<slug> && hyperframes snapshot --at 0.5,2.0,4.0,6.0",
+      "cd projects/<slug> && hyperframes preview --background"
+    ],
+    "skip_preview_before_export": false
+  },
+  "approval": {
+    "phrase": "APPROVED. EXPORT FINAL VIDEO.",
+    "requires_preview": true,
+    "invalidates_on_content_change": true
+  },
+  "constraints": {
+    "mandatory_preview_before_export": true,
+    "no_paid_api_required": true,
+    "no_vendor_lockin": true,
+    "forbidden_mandatory_engines": ["Blender", "Three.js"]
+  }
+}

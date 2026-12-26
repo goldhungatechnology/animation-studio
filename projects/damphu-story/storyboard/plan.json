@@ -1,0 +1,104 @@
+{
+  "style": "cinematic-3d",
+  "total_duration_seconds": 126.5,
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "हिमालबाट आएको आवाज",
+      "start_seconds": 0,
+      "duration_seconds": 16.6,
+      "narration": "नेपालका हिमालहरूबीच... एउटा यस्तो आवाज छ... जुन पुस्तौँदेखि गुञ्जिरहेको छ। एउटा आवाज... जसले एउटा समुदायको कथा बोकेको छ। त्यो हो... डम्फु!",
+      "visual_description": "Full darkness, resonant Damphu strike, Himalayan village emerging through mist, close-up of Damphu hanging inside an old traditional house.",
+      "required_assets": [
+        "bg_01_himalayan_fog_village.png",
+        "env_01_traditional_tamang_house_interior.png",
+        "obj_01_damphu_hero_3d.png"
+      ],
+      "camera_direction": "Slow push-in through drifting mist to interior close-up",
+      "animation_direction": "Layered mountain mist parallax, warm lantern rim light, subtle Damphu sway, title reveal",
+      "transition": "warm-light-leak-dissolve",
+      "sound_requirements": "Deep resonant Damphu strike at start, subtle Himalayan wind bed"
+    },
+    {
+      "id": "s2",
+      "title": "एउटा बाजा, अनेकौँ अर्थ",
+      "start_seconds": 16.6,
+      "duration_seconds": 22.6,
+      "narration": "देख्दा सामान्य... तर यसको अर्थ निकै गहिरो छ। डम्फु तामाङ समुदायसँग गहिरो रूपमा जोडिएको परम्परागत बाजा हो। तर... यो केवल संगीत बजाउने साधन मात्र होइन। यो हो... पहिचान। इतिहास। र परम्परा।",
+      "visual_description": "2.5D perspective showcase of the Damphu: wooden rim, goatskin membrane, and vibrating membrane ripples when struck.",
+      "required_assets": [
+        "obj_01_damphu_hero_3d.png"
+      ],
+      "camera_direction": "2.5D CSS-3D perspective tilt/orbit simulation with slow push-in",
+      "animation_direction": "Concentric SVG acoustic shockwaves, callout typography for पहिचान · इतिहास · परम्परा",
+      "transition": "mist-wipe-dissolve",
+      "sound_requirements": "Soft rhythmic Damphu taps under narration"
+    },
+    {
+      "id": "s3",
+      "title": "पेङ्दोर्जेको किंवदन्ती",
+      "start_seconds": 39.2,
+      "duration_seconds": 24.5,
+      "narration": "तर... यसको सुरुवात कसरी भयो? तामाङ समुदायमा प्रचलित एउटा मौखिक किंवदन्तीअनुसार... पेङ्दोर्जे नामका एक पुर्खासँग यसको उत्पत्तिको कथा जोडिएको छ। एक दिन... सिकारबाट फर्किएपछि... उनले एउटा यस्तो विचार गरे... जसले एउटा नयाँ धुनको जन्म गरायो।",
+      "visual_description": "Ancient Himalayan forest with hunter Pengdorje in traditional attire moving through drifting mist.",
+      "required_assets": [
+        "env_02_ancient_himalayan_forest.png",
+        "char_01_pengdorje_ancestor.png"
+      ],
+      "camera_direction": "Slow tracking pan through layered forest silhouettes",
+      "animation_direction": "4-layer forest parallax, drifting fog planes, subtle vertical cadence on Pengdorje cutout",
+      "transition": "golden-dissolve",
+      "sound_requirements": "Mystical low ambient drone, subtle forest wind"
+    },
+    {
+      "id": "s4",
+      "title": "डम्फुको जन्म",
+      "start_seconds": 63.7,
+      "duration_seconds": 14.0,
+      "narration": "काठ... छाला... र मानिसका हातहरू। यसरी तयार भयो... डम्फु। र... जन्मियो एउटा नयाँ लय!",
+      "visual_description": "Hands shaping circular wood, stretching skin, inserting wooden pegs, ending with finished Damphu gleaming in golden sunlight.",
+      "required_assets": [
+        "obj_02_damphu_crafting_workbench.png",
+        "obj_01_damphu_hero_3d.png"
+      ],
+      "camera_direction": "Tight macro-style push-ins on craft details, pulling back to golden hero reveal",
+      "animation_direction": "Sequential beats for wood, skin, pegs, 1s silence beat, then golden light burst on Damphu strike",
+      "transition": "impact-flash-dissolve",
+      "sound_requirements": "Wood/craft ambient foley, 1s silence, powerful Damphu strike SFX"
+    },
+    {
+      "id": "s5",
+      "title": "एउटा लय, एउटा संस्कृति",
+      "start_seconds": 77.7,
+      "duration_seconds": 24.4,
+      "narration": "र त्यो आवाज... बिस्तारै एउटा ठूलो परम्परा बन्यो। गीत... नाच... हाँसो... र कथाहरू। डम्फुको लयसँगै विकसित हुँदै गयो... तामाङ सेलो। यो केवल नाच्ने संगीत होइन... यो त आफ्नो भाषा, भावना र पहिचान व्यक्त गर्ने माध्यम हो!",
+      "visual_description": "One Damphu player joined by community members in Tamang Selo song, dance, and collective celebration.",
+      "required_assets": [
+        "env_03_tamang_village_courtyard.png",
+        "char_02_tamang_elder_musician.png",
+        "char_03_tamang_woman_performer.png"
+      ],
+      "camera_direction": "Rhythmic camera pulse and energetic pan synced to beat",
+      "animation_direction": "Warm festival light flares, rhythmic scale/pan motion, vibrant kinetic text accents",
+      "transition": "warm-crossfade",
+      "sound_requirements": "Upbeat traditional Damphu / Tamang Selo rhythm bed"
+    },
+    {
+      "id": "s6",
+      "title": "पुस्तौँसम्म गुञ्जिरहने धुन",
+      "start_seconds": 102.1,
+      "duration_seconds": 24.4,
+      "narration": "समय बदलियो... पुस्ताहरू बदलिँदै गए... तर डम्फुको लय रोकिएन। किनकि संस्कृति भनेको किताबमा लेखिएको इतिहास मात्र होइन। यो त पुस्तौँदेखि हस्तान्तरण हुँदै आएको सम्पदा हो। डम्फु केवल एउटा बाजा होइन... यो त... तामाङ समुदायको धड्कन हो!",
+      "visual_description": "Elder teaching a youth to play Damphu, hands of old and new generations on the same instrument, modern festival, final close-up of Damphu.",
+      "required_assets": [
+        "env_03_tamang_village_courtyard.png",
+        "char_02_tamang_elder_musician.png",
+        "obj_01_damphu_hero_3d.png"
+      ],
+      "camera_direction": "Gentle emotional push-in to final hero close-up of Damphu",
+      "animation_direction": "Slow warm vignette, heartbeat pulse on final Damphu frame, closing title card fade",
+      "transition": "fade-to-black",
+      "sound_requirements": "Emotional warm pad, final single heartbeat-like Damphu resonance"
+    }
+  ]
+}
