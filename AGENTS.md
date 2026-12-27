@@ -36,7 +36,9 @@ python3 tools/studio.py init-project <slug> [--style cinematic-3d] [--title "...
     [--language en] [--aspect 16:9] [--duration 60] [--force]
 python3 tools/studio.py asset-scan <slug> [--include-tooling]
 python3 tools/studio.py fingerprint <slug> [--check]
-python3 tools/studio.py preflight <slug> [--json]
+python3 tools/studio.py preflight <slug> [--json] [--strict]
+python3 tools/studio.py approve <slug> --preview <version|live-browser> --phrase "APPROVED. EXPORT FINAL VIDEO."
+python3 tools/studio.py doctor [--json]
 ```
 
 `init-project` seeds local offline GSAP, MotionPathPlugin, grain texture and Devanagari/Latin fonts from the sibling reference projects (`../animation-deepseek`, `../nepali-documentary`) and generates a HyperFrames-ready root composition pinned to `hyperframes@0.10.70`. Empty asset subdirectories (`characters/`, `environments/`, `objects/`, `backgrounds/`, `maps/`) are created only when the first asset of that type is added — the studio does not litter projects with empty folders.
@@ -76,6 +78,13 @@ projects/<slug>/
 ## Zelva Studio skill (explicit opt-in)
 
 When the person says **"Create a video with Zelva Studio"**, automatically load `.agents/skills/zelva-studio/SKILL.md` and use `--style zelva-studio`. This applies cinematic illustrated 2D with 2.5D spatial camera movement, character turnarounds, layered environments, shot/keyframe plans, distinct asset prompts and animation techniques. It overrides the default art direction for that video but **never** overrides the free-first sourcing rule, preview requirement, or explicit final-export approval gate. Explicit requests for another visual style override the Zelva default.
+
+## Integrated skill ecosystem (optional, non-mandatory)
+
+- **Reel & specialized visual styles** (`.agents/skills/<name>/SKILL.md`): When the person asks for a specific reel/explainer format (`breakdown`, `dan-koe`, `graph`, `kurzgesagt`, `map-route`, `minecraft`, `minimalistic-graphics`, `ps2`, `roblox`, `sims`, `stick-figure`, `vox`, `zach-3d-films`, `zach-d-films`), activate that skill alongside the studio preview, narration, and approval gates.
+- **Three.js 3D pipeline** (`threejs-*`): Optional (never mandatory). When a scene or reel style uses Three.js, load `threejs-fundamentals` plus relevant sub-skills (`threejs-animation`, `threejs-materials`, `threejs-lighting`, `threejs-performance`, etc.) and drive rendering deterministically from `window.__timelines["<id>"]` (no `requestAnimationFrame` or `Date.now()`).
+- **Watch Skill** (`watch`, `watching-videos`, `extracting-structure`, `asking-with-evidence`, `video-memory`, `the-loop`): Use `watching-videos` / `extracting-structure` to analyze supplied reference videos before storyboarding, and use `the-loop` + `watch-skill` during quality inspection to verify rendered previews/MP4s against pass criteria.
+- **REA** (`reverse-engineer-anything`): Use when building product/software explainers or demos from a live web app, capture, or packaged target; use `reverse-any-video` when recreating an existing video file.
 
 ## References
 

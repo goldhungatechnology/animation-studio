@@ -38,6 +38,7 @@
     "hyperframes_bin": "hyperframes",
     "ffmpeg_bin": "ffmpeg",
     "ffprobe_bin": "ffprobe",
+    "watch_skill_bin": "watch-skill",
     "edge_tts_python": "../nepali-documentary/.venv/bin/python",
     "seed_assets": [
       { "src": "../animation-deepseek/assets/vendor/gsap.min.js", "dst": "assets/vendor/gsap.min.js" },
@@ -63,10 +64,74 @@
     "requires_preview": true,
     "invalidates_on_content_change": true
   },
+  "export_presets": {
+    "vertical": {
+      "width": 1080,
+      "height": 1920,
+      "aspect_ratio": "9:16",
+      "fps": 30,
+      "container": "mp4",
+      "video_codec": "libx264",
+      "pixel_format": "yuv420p",
+      "crf": 18,
+      "preset": "medium",
+      "profile": "high",
+      "level": "4.1",
+      "audio_codec": "aac",
+      "audio_sample_rate": 48000,
+      "audio_bitrate": "192k",
+      "platforms": ["tiktok", "reels", "shorts", "instagram"],
+      "no_blur_background": true,
+      "no_letterbox": true
+    }
+  },
   "constraints": {
     "mandatory_preview_before_export": true,
     "no_paid_api_required": true,
     "no_vendor_lockin": true,
     "forbidden_mandatory_engines": ["Blender", "Three.js"]
+  },
+  "skill_integrations": {
+    "reel_styles": [
+      "breakdown",
+      "dan-koe",
+      "graph",
+      "kurzgesagt",
+      "map-route",
+      "minecraft",
+      "minimalistic-graphics",
+      "ps2",
+      "roblox",
+      "sims",
+      "stick-figure",
+      "vox",
+      "zach-3d-films",
+      "zach-d-films"
+    ],
+    "threejs": {
+      "optional": true,
+      "core_skills": [
+        "threejs-fundamentals",
+        "threejs-animation",
+        "threejs-materials",
+        "threejs-lighting",
+        "threejs-geometry",
+        "threejs-textures",
+        "threejs-shaders",
+        "threejs-postprocessing",
+        "threejs-loaders",
+        "threejs-physics",
+        "threejs-labels",
+        "threejs-performance"
+      ]
+    },
+    "watch_skill": {
+      "pre_production": ["watching-videos", "extracting-structure", "asking-with-evidence", "video-memory"],
+      "verification": ["the-loop", "extracting-structure", "recovering-from-errors", "sharing-results"]
+    },
+    "rea": {
+      "skill": "reverse-engineer-anything",
+      "use_for": "Inspecting live web apps, packaged targets, or UI captures for software/product explainer videos"
+    }
   }
 }

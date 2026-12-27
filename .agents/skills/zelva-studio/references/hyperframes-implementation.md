@@ -45,10 +45,21 @@ Wrap `<style>`, markup and `<script>` in `<template>`; style `#root`; register o
     .plane { position:absolute; inset:0; transform-style:preserve-3d; }
     .plane img { width:100%; height:100%; object-fit:cover; }
     .fg { pointer-events:none; }
+    .dof-soft { filter: blur(3px); }
+    .caption-line {
+      position:absolute; left:8%; right:8%; bottom:22%;
+      text-align:center; font-family:Outfit, Mukta, sans-serif;
+      font-weight:800; font-size:52px; line-height:1.15;
+      color:#ffffff;
+      -webkit-text-stroke: 8px #0b1020; paint-order: stroke fill;
+      text-shadow: 0 6px 14px rgba(11,16,32,0.85);
+    }
+    .caption-line .word { display:inline-block; margin:0 6px; color:#ffffff; }
+    .caption-line .word.active { color:#f6d04d; }
   </style>
   <div id="root" data-composition-id="s1">
     <div id="camera">
-      <div id="layer-far" class="plane" data-depth="0.15"><img src="assets/backgrounds/..." alt="" /></div>
+      <div id="layer-far" class="plane dof-soft" data-depth="0.15"><img src="assets/backgrounds/..." alt="" /></div>
       <div id="layer-mid" class="plane" data-depth="0.45"><img src="assets/environments/..." alt="" /></div>
       <div id="layer-subject" class="plane" data-depth="0.8">
         <img id="char-a" src="assets/characters/..." alt="" />
@@ -57,17 +68,27 @@ Wrap `<style>`, markup and `<script>` in `<template>`; style `#root`; register o
       <div id="layer-fg" class="plane fg" data-depth="1.3"><img src="assets/overlays/..." alt="" /></div>
     </div>
     <svg class="light-beams" ...></svg>
-    <div class="caption-line">...</div>
+    <div class="caption-line">
+      <span class="word" id="w1">She</span>
+      <span class="word" id="w2">survives</span>
+      <span class="word" id="w3">twice.</span>
+    </div>
   </div>
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
+      // Optional whip-pan entry (0.25s) with blur-out
+      tl.fromTo("#camera", { x: 160, filter: "blur(8px)" }, { x: 0, filter: "blur(0px)", duration: 0.25, ease: "power3.out" }, 0);
       // Camera push-in + differential parallax from the keyframe plan
-      tl.fromTo("#camera", { scale: 1, x: 0, y: 0 }, { scale: 1.08, x: -24, y: -8, duration: 8, ease: "sine.inOut" }, 0);
-      tl.fromTo("#layer-fg", { x: 36 }, { x: -48, duration: 8, ease: "sine.inOut" }, 0);
+      tl.fromTo("#camera", { scale: 1, y: 0 }, { scale: 1.08, y: -8, duration: 3.0, ease: "sine.inOut" }, 0);
+      tl.fromTo("#layer-fg", { x: 36 }, { x: -48, duration: 3.0, ease: "sine.inOut" }, 0);
       // Pose-to-pose character acting beat (transparent layers, not a .clip)
-      tl.fromTo("#char-a-pose-b", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 3.2);
-      tl.to("#char-a", { opacity: 0, duration: 0.25 }, 3.2);
+      tl.fromTo("#char-a-pose-b", { opacity: 0 }, { opacity: 1, duration: 0.20 }, 1.4);
+      tl.to("#char-a", { opacity: 0, duration: 0.20 }, 1.4);
+      // Word-by-word yellow caption highlight synced to narration
+      tl.to("#w1", { color: "#f6d04d", duration: 0.05 }, 0.10);
+      tl.to("#w2", { color: "#f6d04d", duration: 0.05 }, 0.45);
+      tl.to("#w3", { color: "#f6d04d", duration: 0.05 }, 0.95);
       // Deterministic seeded dust motes / light flicker
       window.__timelines = window.__timelines || {};
       window.__timelines["s1"] = tl;

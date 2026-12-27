@@ -25,7 +25,7 @@ Eye level (neutral/empathetic), low angle (monumental/heroic), high angle (vulne
 - **Tilt**: vertical translate, e.g. ground → sky or face → light source.
 - **Orbit-like simulation**: small opposing XY shifts of near/far layers plus ≤ 4° rotation; never a true 360° orbit.
 - **Foreground-to-background reveal**: foreground element translates out of frame while camera pushes toward the subject plane.
-- **Match cut / whip pan / light-beam wipe / short dissolve** (0.35–0.55 s) on cuts.
+- **Match cut / whip pan / directional-blur cut / light-beam wipe / short dissolve** (0.20–0.35 s for short-form whip cuts; 0.35–0.55 s for dissolves).
 
 ## Lighting per shot
 
@@ -33,10 +33,10 @@ Hard-edged directional keyboard shadows, warm light beams through windows/trees,
 
 ## Composition
 
-- Content inside the 90% action-safe box, captions/titles inside the 80% title-safe box.
-- Lead the eye with light shapes and strong silhouettes; balancing foreground framing against the subject.
+- Content inside the 90% action-safe box; for `9:16` Shorts/Reels/TikTok, keep captions in the lower-middle safe zone (`bottom: 20%–28%`) so platform UI overlays do not cover them.
+- Lead the eye with light shapes, strong silhouettes, and shallow depth-of-field blur (`2px–6px` on out-of-focus background/foreground planes) to isolate the acting character.
 - Leave intentional negative space for captions and animated vector overlays.
-- Typical Zelva-inspired pacing: **a new shot every 2–4 s** for short-form, or longer motivated holds for documentary narration — always driven by narration beats, never arbitrary rapid cutting.
+- Typical Zelva-inspired pacing: **a new shot every 1.5–3.5 s** for short-form, or longer motivated holds for documentary narration — always driven by narration beats, never arbitrary rapid cutting.
 
 ## Output
 

@@ -10,13 +10,14 @@ description: Run automated structural, visual and audio quality checks before pr
 ## Implemented checks (Phase 2)
 
 ```bash
+python3 tools/studio.py doctor
 python3 tools/studio.py preflight <slug> --json
 python3 tools/studio.py fingerprint <slug> [--check]
 ```
 
-`preflight` verifies project/style validity, root composition attributes, positive duration, resolution of composition and media references across `index.html` and `scenes/*.html`, duplicate composition IDs, manifest asset status vs files on disk, and approval gate validity (fingerprint + approved preview).
+`preflight` verifies project/style validity, root composition attributes, positive duration, clip timeline continuity (`data-start` / `data-duration` vs root `data-duration`), determinism lint (`Date.now()`, `repeat: -1`, `requestAnimationFrame()`, `window.__timelines`), resolution of composition and media references across `index.html` and `scenes/*.html`, duplicate composition IDs, manifest asset status vs files on disk, and approval gate validity (fingerprint + approved preview). Use `--strict` to fail on warnings (`Math.random()`, external HTTP URLs, timeline gaps).
 
-## HyperFrames checks (run after every composition edit)
+## HyperFrames & Watch-Skill verification (run after every composition edit)
 
 ```bash
 cd projects/<slug>
@@ -24,7 +25,7 @@ hyperframes check --json
 hyperframes snapshot --at <seconds>
 ```
 
-Inspect the snapshot PNG frames visually (contact sheets and per-frame captures) — a passing `check` does not prove the scene looks right.
+Inspect the snapshot PNG frames visually (contact sheets and per-frame captures) — a passing `check` does not prove the scene looks right. When verifying rendered preview or final MP4 files, use `the-loop` and `watch-skill` (`watching-videos` / `extracting-structure`) to check pacing, hook strength, audio/subtitle sync, and visual glitches against pass criteria.
 
 ## Full inspection checklist (expand as automation is added in Phase 9)
 

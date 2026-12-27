@@ -5,7 +5,13 @@ description: Build genuine animated HyperFrames/GSAP/HTML/CSS/SVG scenes from th
 
 # Animation Director
 
-Produce actual animated scenes, not static-image slideshows. Read the active `styles/<id>.json`, the storyboard `plan.json`, `.agents/skills/hyperframes/SKILL.md`, and the relevant art-direction skill.
+Produce actual animated scenes, not static-image slideshows. Read the active `styles/<id>.json`, the storyboard `plan.json`, `.agents/skills/hyperframes/SKILL.md`, and the relevant art-direction or reel skill (`zelva-studio`, `vox`, `kurzgesagt`, `dan-koe`, `graph`, `map-route`, `minimalistic-graphics`, `stick-figure`, `breakdown`, `minecraft`, `ps2`, `roblox`, `sims`, `zach-3d-films`, `zach-d-films`).
+
+## Three.js scenes (optional, when 3D WebGL/WebGPU is used)
+
+- Load `threejs-fundamentals` and relevant `threejs-*` skills (`threejs-animation`, `threejs-materials`, `threejs-lighting`, `threejs-geometry`, `threejs-performance`).
+- Drive `renderer.render(scene, camera)` deterministically from the paused GSAP timeline (`onUpdate` on `tl`), **never** via `requestAnimationFrame()` or `Date.now()`.
+- Keep textures, geometry, and materials clean and disposed on teardown; prefer local/inline procedural textures or vendored assets for offline determinism.
 
 ## Required motion vocabulary
 

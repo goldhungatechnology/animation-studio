@@ -22,8 +22,12 @@
     "body_family": "Mukta, Outfit, sans-serif",
     "heading_weight": 700,
     "body_weight": 600,
+    "caption_mode": "word-highlight",
+    "caption_words_per_beat": [2, 4],
     "caption_color": "#f6d04d",
-    "caption_outline": "#0b1020"
+    "caption_inactive_color": "#ffffff",
+    "caption_outline": "#0b1020",
+    "caption_safe_bottom_pct": 22
   },
   "lighting": {
     "key": "directional warm or moonlit key with hard-edged cast shadows",
@@ -36,18 +40,18 @@
     "default_movement": "slow spatial push-in or tracking move through layered illustrated planes",
     "movement_options": ["dolly-in", "dolly-out", "tracking", "pan", "tilt", "push-in", "pull-back", "orbit-sim", "foreground-to-background-reveal"],
     "parallax_layers": 5,
-    "depth_of_field": "subtle foreground blur and atmospheric haze, never glossy bokeh",
+    "depth_of_field": "subtle foreground/background blur (2px-6px on out-of-focus planes) and atmospheric haze to isolate the subject, never glossy bokeh",
     "max_rotation_deg": 4,
     "perspective": "900px-1400px CSS 3D stage with independent plane Z offsets"
   },
   "motion": {
     "ease": "sine.inOut / power2.inOut for camera; snappy power3.out for character beats",
-    "transition_default": "match-cut, whip pan, light-beam wipe or short dissolve",
-    "transition_duration_s": 0.45,
+    "transition_default": "whip-pan, directional-blur-cut, match-cut, light-beam wipe or short dissolve",
+    "transition_duration_s": 0.25,
     "environmental_motion": "drifting dust/embers, flickering lamp light, swaying foliage/cloth, parallax depth",
     "particles": true,
     "entry_stagger_s": 0.12,
-    "shot_length_s": [2.0, 4.0]
+    "shot_length_s": [1.5, 3.5]
   },
   "composition": {
     "layer_style": "hand-drawn illustrated 2D planes separated in CSS 3D space",
